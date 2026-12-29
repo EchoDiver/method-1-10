@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="1-10 Method" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>The 1-10 Method — Tracker EMOM</title>
+  <title>The 1-10 Method — Tracker EMOM & Objectif 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -30,15 +30,17 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
-    body {
+    html, body {
       background-color: #0B0B0E;
       color: #F4F4F6;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
     }
     input[type="range"] {
       -webkit-appearance: none;
@@ -76,14 +78,14 @@
   <!-- =========================================================
        EN-TÊTE PRINCIPAL
   ========================================================== -->
-  <header class="sticky top-0 z-30 bg-[#0B0B0E]/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
+  <header class="sticky top-0 z-30 bg-[#0B0B0E]/95 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-black text-white text-sm shadow-lg shadow-orange-500/20">
           1-10
         </div>
         <div>
-          <h1 class="font-extrabold text-base tracking-tight leading-none">THE 1-10 METHOD</h1>
+          <h1 class="font-extrabold text-base tracking-tight leading-none text-white">THE 1-10 METHOD</h1>
           <p class="text-[11px] text-zinc-400 font-medium tracking-wide uppercase mt-0.5">Do Less. Get Stronger.</p>
         </div>
       </div>
@@ -99,18 +101,44 @@
   </header>
 
   <!-- =========================================================
-       CONTENU PRINCIPAL (3 ONGLETS)
+       CONTENU PRINCIPAL (4 ONGLETS)
   ========================================================== -->
   <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-28">
 
     <!-- ==================== ONGLET 1 : SÉANCE ==================== -->
     <section id="tab-workout" class="space-y-4">
 
+      <!-- Widget Objectif du jour (>= 10 min) -->
+      <div id="daily-goal-card" class="rounded-2xl bg-[#16161C] border border-zinc-800/90 p-4 space-y-3 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Objectif du jour (≥ 10 min)</span>
+          <span id="daily-goal-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+            0 / 10 min
+          </span>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+          <div id="daily-goal-bar" class="h-full bg-orange-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="btn-quick-act-mobility" class="py-2.5 px-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 active:scale-95 text-purple-300 font-bold text-xs border border-purple-500/30 transition flex items-center justify-center gap-1">
+            <span>🧘</span> Mobilité
+          </button>
+          <button type="button" id="btn-quick-act-jumprope" class="py-2.5 px-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 active:scale-95 text-cyan-300 font-bold text-xs border border-cyan-500/30 transition flex items-center justify-center gap-1">
+            <span>⚡</span> Corde
+          </button>
+          <button type="button" id="btn-quick-act-other" class="py-2.5 px-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 font-bold text-xs border border-zinc-700 transition flex items-center justify-center gap-1">
+            <span>+</span> Autre
+          </button>
+        </div>
+      </div>
+
       <!-- Bandeau Cycle des 8 Patterns -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800/90 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Cycle des 8 Patterns</span>
-          <span id="cycle-progress-label" class="text-[11px] font-bold text-orange-400">0 / 8 faits</span>
+          <span id="cycle-progress-label" class="text-[11px] font-bold text-orange-400">0 / 8 dans le cycle</span>
         </div>
         <div id="cycle-8-strip" class="grid grid-cols-4 gap-1.5"></div>
       </div>
@@ -151,20 +179,17 @@
           <span id="selected-level-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">Niv. 2 — Principal</span>
         </div>
 
-        <!-- Catégories -->
         <div class="grid grid-cols-3 gap-2" id="category-selector">
           <button type="button" data-cat="push" class="cat-btn py-3 rounded-xl font-bold text-sm border transition active:scale-95">PUSH</button>
           <button type="button" data-cat="pull" class="cat-btn py-3 rounded-xl font-bold text-sm border transition active:scale-95">PULL</button>
           <button type="button" data-cat="legs" class="cat-btn py-3 rounded-xl font-bold text-sm border transition active:scale-95">JAMBES</button>
         </div>
 
-        <!-- Patterns -->
         <div>
           <label class="block text-xs font-semibold text-zinc-400 mb-2">Pattern de mouvement</label>
           <div id="pattern-selector" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Exercices + bouton + Exercice -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <label class="text-xs font-semibold text-zinc-400">Exercice & Niveau</label>
@@ -175,7 +200,7 @@
           <div id="exercise-selector" class="space-y-2"></div>
         </div>
 
-        <!-- Carte PR (Records Personnels) dynamique -->
+        <!-- Carte PR dynamique -->
         <div id="pr-card" class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
@@ -187,7 +212,7 @@
         </div>
       </div>
 
-      <!-- Configuration 2 : Format EMOM (Durée, Reps, Aide Reps, Profil, Unilatéral) -->
+      <!-- Configuration 2 : Format EMOM -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800/90 p-4 space-y-5">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">2. Format EMOM</h3>
@@ -196,7 +221,7 @@
           </span>
         </div>
 
-        <!-- Durée (10 à 60 min) + Raccourcis -->
+        <!-- Durée -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-semibold text-zinc-300">Durée totale</span>
@@ -215,7 +240,7 @@
           </div>
         </div>
 
-        <!-- Répétitions par minute (1 à 10) + Aide Reps -->
+        <!-- Reps/min + Aide Reps -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
@@ -227,7 +252,6 @@
             <span class="text-2xl font-black text-orange-400"><span id="reps-display">5</span> <span class="text-sm font-semibold text-zinc-400">reps</span></span>
           </div>
 
-          <!-- Mini-outil Calculateur Sous-Maximal -->
           <div id="rep-helper-box" class="hidden mb-3 rounded-xl bg-zinc-900 border border-orange-500/30 p-3 space-y-2.5">
             <p class="text-[11px] text-zinc-300 leading-relaxed">
               <strong class="text-orange-400">Règle sous-maximale :</strong> saisis ton max de reps propres sur 1 série. On recommande ~35-50% (max 10) pour éviter l'échec.
@@ -261,7 +285,7 @@
         </div>
       </div>
 
-      <!-- Configuration 3 : Mode Charge (3 onglets : PDC / Lest / Assistance) -->
+      <!-- Configuration 3 : Charge / Assistance -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800/90 p-4 space-y-4">
         <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">3. Charge / Assistance</h3>
 
@@ -271,7 +295,6 @@
           <button type="button" data-lmode="assisted" class="lmode-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition active:scale-95">Assistance (−)</button>
         </div>
 
-        <!-- Panneau Lest (+) -->
         <div id="load-weighted-panel" class="hidden space-y-3.5 pt-2 border-t border-zinc-800/80">
           <div>
             <label class="block text-xs font-semibold text-zinc-400 mb-2">Charge ajoutée (kg)</label>
@@ -298,7 +321,6 @@
           </div>
         </div>
 
-        <!-- Panneau Assistance (−) -->
         <div id="load-assisted-panel" class="hidden space-y-3.5 pt-2 border-t border-zinc-800/80">
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-atype="band" class="atype-btn py-2.5 rounded-xl text-xs font-bold border transition active:scale-95">Élastique</button>
@@ -326,22 +348,120 @@
         </div>
       </div>
 
-      <!-- Bouton Lancer la séance -->
+      <!-- Bouton Lancer l'EMOM -->
       <button type="button" id="btn-start-emom" class="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] text-white font-black text-lg tracking-wide shadow-xl shadow-orange-500/25 transition flex items-center justify-center gap-2.5">
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         DÉMARRER L'EMOM
       </button>
 
-      <!-- Bouton secondaire : Saisir un EMOM passé -->
+      <!-- Bouton Saisir un EMOM passé -->
       <button type="button" id="btn-open-past-from-home" class="w-full py-3.5 px-4 rounded-2xl bg-[#16161C] hover:bg-zinc-800/90 active:scale-[0.98] text-zinc-300 font-bold text-sm border border-zinc-800 transition flex items-center justify-center gap-2">
         <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         Déjà fait ? Saisir un EMOM passé
       </button>
     </section>
 
-    <!-- ==================== ONGLET 2 : HISTORIQUE ==================== -->
+    <!-- ==================== ONGLET 2 : OBJECTIF 2027 ==================== -->
+    <section id="tab-2027" class="hidden space-y-4">
+      <div class="rounded-2xl bg-gradient-to-br from-zinc-900 to-[#16161F] border border-emerald-500/30 p-4 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Défi quotidien ≥ 10 min</span>
+            <h2 class="text-xl font-black text-white mt-0.5">Objectif 2027</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-black text-emerald-400 leading-none"><span id="g2027-days-count">0</span><span class="text-xs font-bold text-zinc-400"> / 365</span></p>
+            <p id="g2027-percent" class="text-[11px] font-bold text-zinc-400 mt-1">0%</p>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800">
+          <div id="g2027-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-zinc-950/80 border border-zinc-800 p-3 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-zinc-400">Streak actuel</span>
+            <span id="g2027-streak" class="text-base font-black text-amber-400">0j 🔥</span>
+          </div>
+          <div class="rounded-xl bg-zinc-950/80 border border-zinc-800 p-3 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-zinc-400">Meilleur Streak</span>
+            <span id="g2027-best-streak" class="text-base font-black text-emerald-400">0j 🏆</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
+          <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-2">
+            <p class="text-[10px] font-bold text-orange-400">EMOM</p>
+            <p id="g2027-dist-emom" class="text-sm font-black text-white mt-0.5">0</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-2">
+            <p class="text-[10px] font-bold text-purple-400">Mobilité</p>
+            <p id="g2027-dist-mobility" class="text-sm font-black text-white mt-0.5">0</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-2">
+            <p class="text-[10px] font-bold text-cyan-400">Corde</p>
+            <p id="g2027-dist-jumprope" class="text-sm font-black text-white mt-0.5">0</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-2">
+            <p class="text-[10px] font-bold text-pink-400">Autre</p>
+            <p id="g2027-dist-other" class="text-sm font-black text-white mt-0.5">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sélecteur de vue Calendrier -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-2027-view-month" class="py-2.5 rounded-xl text-xs font-extrabold border transition active:scale-95">Vue Mois</button>
+        <button type="button" id="btn-2027-view-year" class="py-2.5 rounded-xl text-xs font-extrabold border transition active:scale-95">Vue Année 2027 (365j)</button>
+      </div>
+
+      <!-- Vue Mois -->
+      <div id="cal2027-month-view" class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btn-cal2027-prev" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">‹</button>
+          <h3 id="cal2027-month-label" class="text-sm font-extrabold uppercase tracking-wider text-white">Janvier 2027</h3>
+          <button type="button" id="btn-cal2027-next" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">›</button>
+        </div>
+
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" id="btn-cal2027-today" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 active:scale-95">Aujourd'hui</button>
+          <button type="button" id="btn-cal2027-jan2027" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 active:scale-95">Janv. 2027</button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-zinc-500">
+          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div id="cal2027-month-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-semibold text-zinc-400">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>✓ ≥10 min</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-400"></span>EMOM</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400"></span>Mobilité</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Corde</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-400"></span>Autre</span>
+        </div>
+      </div>
+
+      <!-- Vue Année 2027 (365 jours) -->
+      <div id="cal2027-year-view" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-1 text-[11px] text-zinc-400">
+          <span>Touche un jour pour voir ou ajouter</span>
+          <div class="flex items-center gap-2">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/65"></span>10-19m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>20m+</span>
+          </div>
+        </div>
+        <div id="cal2027-year-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <button type="button" id="btn-2027-add-activity" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-sm border border-emerald-500/40 transition flex items-center justify-center gap-2">
+        <span>+</span> Ajouter une activité (Mobilité, Corde, Autre)
+      </button>
+    </section>
+
+    <!-- ==================== ONGLET 3 : HISTORIQUE ==================== -->
     <section id="tab-history" class="hidden space-y-4">
-      <!-- 4 Stats globales -->
       <div class="grid grid-cols-4 gap-2">
         <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-3 text-center">
           <p class="text-[10px] font-bold uppercase text-zinc-400">Streak</p>
@@ -361,56 +481,59 @@
         </div>
       </div>
 
-      <!-- Calendrier Mensuel (Heatmap) -->
+      <!-- Calendrier Mensuel -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <button type="button" id="btn-cal-prev" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">
-            ‹
-          </button>
+          <button type="button" id="btn-cal-prev" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">‹</button>
           <h3 id="cal-month-label" class="text-sm font-extrabold uppercase tracking-wider text-white">Décembre 2026</h3>
-          <button type="button" id="btn-cal-next" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">
-            ›
-          </button>
+          <button type="button" id="btn-cal-next" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white active:scale-95">›</button>
         </div>
         <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-zinc-500">
           <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
         </div>
         <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
-        <div class="flex items-center justify-center gap-4 pt-1 text-[10px] font-semibold text-zinc-400">
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-semibold text-zinc-400">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>✓ ≥10m</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Push</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Pull</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Jambes</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Jambes</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Activité</span>
         </div>
       </div>
 
-      <!-- Bouton Enregistrer un EMOM passé -->
-      <button type="button" id="btn-open-past-from-history" class="w-full py-3.5 px-4 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 active:scale-[0.98] text-orange-400 font-extrabold text-sm border border-orange-500/40 transition flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        Enregistrer un EMOM passé
-      </button>
+      <!-- Boutons d'ajout rapide -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-open-past-from-history" class="py-3 px-3 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 active:scale-[0.98] text-orange-400 font-extrabold text-xs border border-orange-500/40 transition flex items-center justify-center gap-1.5">
+          <span>+</span> EMOM passé
+        </button>
+        <button type="button" id="btn-open-act-from-history" class="py-3 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs border border-emerald-500/40 transition flex items-center justify-center gap-1.5">
+          <span>+</span> Activité
+        </button>
+      </div>
 
-      <!-- Filtre par catégorie -->
-      <div class="grid grid-cols-4 gap-1.5">
-        <button type="button" data-filter="all" class="hist-filter-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">Tous</button>
-        <button type="button" data-filter="push" class="hist-filter-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">Push</button>
-        <button type="button" data-filter="pull" class="hist-filter-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">Pull</button>
-        <button type="button" data-filter="legs" class="hist-filter-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">Jambes</button>
+      <!-- Filtres -->
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-filter="all" class="hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95">Tous</button>
+        <button type="button" data-filter="push" class="hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95">Push</button>
+        <button type="button" data-filter="pull" class="hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95">Pull</button>
+        <button type="button" data-filter="legs" class="hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95">Jambes</button>
+        <button type="button" data-filter="activities" class="hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95">Activités</button>
       </div>
 
       <!-- Liste des séances -->
       <div id="history-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== ONGLET 3 : GUIDE & OUTILS ==================== -->
+    <!-- ==================== ONGLET 4 : GUIDE & OUTILS ==================== -->
     <section id="tab-guide" class="hidden space-y-5">
 
-      <!-- Routine d'échauffement / Jour de repos -->
+      <!-- Routine d'échauffement / mobilité -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              Échauffement / Jour de repos
+              Échauffement / Mobilité
             </h2>
             <p class="text-xs text-zinc-400 mt-0.5">Les 8 mouvements de l'ebook</p>
           </div>
@@ -419,9 +542,12 @@
           </button>
         </div>
         <div id="warmup-list" class="space-y-2 pt-1"></div>
+        <button type="button" id="btn-quick-mobility-10" class="w-full mt-2 py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs border border-emerald-500/35 transition flex items-center justify-center gap-2">
+          ✓ Valider 10 min de mobilité aujourd'hui
+        </button>
       </div>
 
-      <!-- Rappel des Principes Clés (Ebook + Vidéo) -->
+      <!-- Principes clés -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
         <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
           <span class="text-orange-400">⚡</span> Principes clés — The 1-10 Method
@@ -434,7 +560,7 @@
         </ul>
       </div>
 
-      <!-- Gestion des Exercices Personnalisés -->
+      <!-- Exercices personnalisés -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -448,7 +574,7 @@
         <div id="custom-exercises-list" class="space-y-2"></div>
       </div>
 
-      <!-- Sauvegarde & Portabilité (Export / Import) -->
+      <!-- Sauvegarde & Export -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
         <div>
           <h2 class="text-sm font-extrabold text-white">Sauvegarde & Export des données</h2>
@@ -472,7 +598,7 @@
         </div>
       </div>
 
-      <!-- Guide Installation PWA -->
+      <!-- Guide PWA -->
       <div class="rounded-2xl bg-gradient-to-br from-zinc-900 to-[#16161C] border border-zinc-800 p-4 space-y-2">
         <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
           <span>📱</span> Installer sur l'écran d'accueil (PWA)
@@ -487,13 +613,17 @@
   </main>
 
   <!-- =========================================================
-       BARRE DE NAVIGATION BASSE
+       BARRE DE NAVIGATION BASSE (4 ONGLETS)
   ========================================================== -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0E0E13]/95 backdrop-blur-md border-t border-zinc-800/90 px-4 py-2">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-2">
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0E0E13]/95 backdrop-blur-md border-t border-zinc-800/90 px-3 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
       <button type="button" data-tab="workout" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition active:scale-95">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span class="text-[11px] font-bold">Séance</span>
+      </button>
+      <button type="button" data-tab="2027" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition active:scale-95">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[11px] font-bold">2027</span>
       </button>
       <button type="button" data-tab="history" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition active:scale-95">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -501,16 +631,147 @@
       </button>
       <button type="button" data-tab="guide" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition active:scale-95">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span class="text-[11px] font-bold">Guide & Outils</span>
+        <span class="text-[11px] font-bold">Guide</span>
       </button>
     </div>
   </nav>
 
   <!-- =========================================================
+       OVERLAY PLEIN ÉCRAN : MINUTEUR LIBRE (MOBILITÉ / CORDE / AUTRE)
+  ========================================================== -->
+  <div id="free-timer-overlay" class="fixed inset-0 z-40 hidden bg-[#09090C] flex flex-col justify-between p-5 overflow-y-auto">
+    <div class="max-w-md w-full mx-auto flex items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span id="ftimer-type-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">MOBILITÉ</span>
+          <span id="ftimer-wakelock-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">☀ Écran actif</span>
+        </div>
+        <h2 id="ftimer-title" class="text-xl font-black text-white mt-1 leading-tight">Routine de mobilité</h2>
+      </div>
+      <span id="ftimer-target-label" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">10 min</span>
+    </div>
+
+    <div class="max-w-md w-full mx-auto flex flex-col items-center my-6">
+      <div class="relative w-64 h-64 flex items-center justify-center">
+        <svg class="w-full h-full" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="98" stroke="#1E1E26" stroke-width="12" fill="none" />
+          <circle id="ftimer-ring" class="progress-ring__circle" cx="110" cy="110" r="98" stroke="#10B981" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="615.75" stroke-dashoffset="0" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="ftimer-status" class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">EN COURS</span>
+          <span id="ftimer-clock" class="text-5xl font-black text-white tabular-nums mt-1">10:00</span>
+          <span class="text-xs font-semibold text-zinc-400 mt-1">temps restant</span>
+        </div>
+      </div>
+      <p class="text-xs text-zinc-500 mt-4 text-center">L'activité sera enregistrée automatiquement à la fin du décompte.</p>
+    </div>
+
+    <div class="max-w-md w-full mx-auto grid grid-cols-2 gap-3 pb-2">
+      <button type="button" id="btn-ftimer-pause" class="py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-extrabold text-sm border border-zinc-700">
+        Pause
+      </button>
+      <button type="button" id="btn-ftimer-stop" class="py-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 text-emerald-300 font-extrabold text-sm border border-emerald-500/30">
+        Terminer & Valider
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE : AJOUTER / MODIFIER UNE ACTIVITÉ LIBRE
+  ========================================================== -->
+  <div id="activity-modal" class="fixed inset-0 z-50 hidden bg-[#09090C]/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 my-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="act-modal-title" class="text-lg font-black text-white">Activité physique</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Compte pour l'objectif quotidien ≥ 10 min</p>
+        </div>
+        <button type="button" id="btn-close-act-modal" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div>
+        <label for="act-date-input" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Date</label>
+        <input type="date" id="act-date-input" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-500 [color-scheme:dark]" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Type d'activité</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-acttype="mobility" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🧘 Mobilité</button>
+          <button type="button" data-acttype="jumprope" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">⚡ Corde à sauter</button>
+          <button type="button" data-acttype="cardio" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🏃 Marche / Course</button>
+          <button type="button" data-acttype="other" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">💪 Autre</button>
+        </div>
+      </div>
+
+      <div id="act-custom-title-wrap" class="hidden">
+        <label for="act-custom-title" class="block text-xs font-semibold text-zinc-400 mb-1">Nom de l'activité</label>
+        <input type="text" id="act-custom-title" placeholder="Ex: Vélo, Natation, Yoga..." class="w-full py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Durée (minutes)</label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-act-dur-minus" class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 text-white font-bold">−</button>
+            <input type="number" id="act-duration-input" min="1" max="300" value="10" class="w-16 py-1.5 px-2 rounded-lg bg-zinc-900 border border-zinc-700 text-center text-sm font-black text-emerald-400 focus:outline-none focus:border-emerald-500" />
+            <button type="button" id="btn-act-dur-plus" class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 text-white font-bold">+</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-actdur="10" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">10 min</button>
+          <button type="button" data-actdur="15" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">15 min</button>
+          <button type="button" data-actdur="20" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">20 min</button>
+          <button type="button" data-actdur="30" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">30 min</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="act-note-input" class="block text-xs font-semibold text-zinc-400 mb-1">Note (optionnel)</label>
+        <textarea id="act-note-input" rows="2" placeholder="Ex: Routine matinale complète..." class="w-full rounded-xl bg-zinc-900 border border-zinc-700 p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="btn-act-start-timer" class="py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-emerald-300 font-extrabold text-xs border border-emerald-500/30 flex items-center justify-center gap-1.5">
+          <span>⏱</span> Lancer le chrono
+        </button>
+        <button type="button" id="btn-act-save" class="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-zinc-950 font-black text-xs shadow-lg shadow-emerald-500/20">
+          ✓ Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE : DÉTAIL D'UN JOUR DU CALENDRIER
+  ========================================================== -->
+  <div id="day-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="day-detail-date" class="text-base font-black text-white capitalize">Lundi 1 Janvier 2027</h3>
+          <span id="day-detail-status" class="inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 / 10 min</span>
+        </div>
+        <button type="button" id="btn-close-day-detail" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div id="day-detail-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+      <div class="grid grid-cols-1 gap-2 pt-1">
+        <button type="button" id="btn-day-add-activity" class="py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs active:scale-[0.98]">
+          + Ajouter une activité ce jour
+        </button>
+        <button type="button" id="btn-day-add-emom" class="py-3 px-4 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-orange-300 font-extrabold text-xs active:scale-[0.98]">
+          + Ajouter un EMOM passé ce jour
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        OVERLAY PLEIN ÉCRAN : TIMER EMOM
   ========================================================== -->
   <div id="emom-overlay" class="fixed inset-0 z-40 hidden bg-[#09090C] flex flex-col justify-between p-5 overflow-y-auto">
-    <!-- Haut : Exercice + Wake Lock + Son -->
     <div class="max-w-md w-full mx-auto flex items-start justify-between gap-3">
       <div>
         <div class="flex items-center gap-1.5">
@@ -526,12 +787,10 @@
       </button>
     </div>
 
-    <!-- Bandeau Côté Alterné (G / D) -->
     <div id="timer-side-banner" class="hidden max-w-md w-full mx-auto mt-3 py-2.5 px-4 rounded-xl text-center font-black text-sm tracking-widest uppercase border">
       CÔTÉ GAUCHE
     </div>
 
-    <!-- Centre : Anneau 60s + Minute + Reps -->
     <div class="max-w-md w-full mx-auto flex flex-col items-center my-3">
       <div class="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-3">
         Round <span id="timer-current-min" class="text-white font-black text-lg">1</span> / <span id="timer-total-min">15</span>
@@ -549,7 +808,6 @@
         </div>
       </div>
 
-      <!-- Cible reps & ajustement en direct -->
       <div class="w-full mt-4 rounded-2xl bg-[#16161C] border border-zinc-800 p-4 flex items-center justify-between">
         <div>
           <p class="text-[11px] font-bold uppercase text-zinc-400">Cible ce round</p>
@@ -566,7 +824,6 @@
       </p>
     </div>
 
-    <!-- Bas : Contrôles Pause & Terminer -->
     <div class="max-w-md w-full mx-auto grid grid-cols-2 gap-3 pb-2">
       <button type="button" id="btn-timer-pause" class="py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-extrabold text-sm border border-zinc-700">
         Pause
@@ -669,7 +926,6 @@
       <div id="past-pattern-selector" class="flex flex-wrap gap-1.5"></div>
       <div id="past-exercise-selector" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
 
-      <!-- Durée, Reps & Unilatéral -->
       <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-3.5">
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -703,7 +959,6 @@
         </div>
       </div>
 
-      <!-- Charge / Assistance (Passé) -->
       <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-3">
         <div class="grid grid-cols-3 gap-1.5">
           <button type="button" data-plmode="bodyweight" class="plmode-btn py-2 rounded-lg text-[11px] font-bold border">PDC</button>
@@ -743,7 +998,6 @@
         </div>
       </div>
 
-      <!-- Ressenti -->
       <div class="grid grid-cols-3 gap-2">
         <button type="button" data-pfeeling="easy" class="past-feeling-btn py-2.5 px-2 rounded-xl border text-center">
           <div class="text-base">😌</div>
@@ -801,7 +1055,7 @@
   </div>
 
   <!-- =========================================================
-       MODALE DE CONFIRMATION PERSONNALISÉE (Sans alert/confirm)
+       MODALE DE CONFIRMATION PERSONNALISÉE
   ========================================================== -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-sm w-full rounded-2xl bg-[#181820] border border-zinc-800 p-5 space-y-4 shadow-2xl">
@@ -824,14 +1078,14 @@
   ========================================================== -->
   <script>
     /*************************************************************************
-     * 1. PWA MANIFEST DYNAMIQUE (BLOB URL + ICÔNE SVG)
+     * 1. PWA MANIFEST DYNAMIQUE
      *************************************************************************/
     (function initPWAManifest() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0B0B0E"/><rect x="24" y="24" width="464" height="464" rx="90" fill="#F97316"/><text x="256" y="305" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="170" fill="#FFFFFF">1-10</text></svg>`;
+        const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0B0B0E"/><rect x="24" y="24" width="464" height="464" rx="90" fill="#F97316"/><text x="256" y="305" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="170" fill="#FFFFFF">1-10</text></svg>';
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
         const manifest = {
-          name: 'The 1-10 Method — Tracker EMOM',
+          name: 'The 1-10 Method — Tracker EMOM & 2027',
           short_name: '1-10 Method',
           start_url: '.',
           display: 'standalone',
@@ -850,12 +1104,12 @@
         appleIcon.href = iconUrl;
         document.head.appendChild(appleIcon);
       } catch (e) {
-        // Ignore PWA manifest errors in restricted frames
+        // Ignore in sandboxed frames
       }
     })();
 
     /*************************************************************************
-     * 2. BASE DES 8 PATTERNS & EXERCICES (EBOOK + VIDÉO)
+     * 2. BASE DES 8 PATTERNS & EXERCICES + MÉTADONNÉES ACTIVITÉS
      *************************************************************************/
     const BASE_EXERCISE_DB = {
       push: {
@@ -967,9 +1221,17 @@
       'Wrist'
     ];
 
+    const ACTIVITY_TYPE_META = {
+      mobility: { label: 'Mobilité', defaultTitle: 'Routine de mobilité', icon: '🧘', badgeCls: 'bg-purple-500/15 text-purple-300 border-purple-500/30' },
+      jumprope: { label: 'Corde à sauter', defaultTitle: 'Corde à sauter', icon: '⚡', badgeCls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' },
+      cardio: { label: 'Marche / Course', defaultTitle: 'Marche / Course', icon: '🏃', badgeCls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+      other: { label: 'Autre', defaultTitle: 'Activité physique', icon: '💪', badgeCls: 'bg-pink-500/15 text-pink-300 border-pink-500/30' }
+    };
+
     const STORAGE_KEY_HISTORY = 'method110_history_v1';
     const STORAGE_KEY_WARMUP = 'method110_warmup_v1';
     const STORAGE_KEY_CUSTOM_EX = 'method110_custom_ex_v1';
+    const STORAGE_KEY_ACTIVITIES = 'method110_activities_v1';
     const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
 
     /*************************************************************************
@@ -978,7 +1240,9 @@
     let historyData = loadJSON(STORAGE_KEY_HISTORY, []);
     let warmupChecked = loadJSON(STORAGE_KEY_WARMUP, []);
     let customExercises = loadJSON(STORAGE_KEY_CUSTOM_EX, []);
+    let activitiesData = loadJSON(STORAGE_KEY_ACTIVITIES, []);
     sortHistoryChronologically();
+    sortActivitiesChronologically();
 
     let activeTab = 'workout';
     let historyFilter = 'all';
@@ -991,17 +1255,22 @@
     let calViewDate = new Date();
     calViewDate.setDate(1);
 
+    let cal2027ViewMode = 'month'; // 'month' | 'year'
+    let cal2027MonthDate = new Date();
+    cal2027MonthDate.setDate(1);
+    let selectedDayKey = getTodayDateInput();
+
     let formState = {
       category: 'push',
       patternId: 'horizontal_push',
       exerciseId: 'pushup',
       duration: 15,
       reps: 5,
-      unilateralMode: 'classic', // 'classic' | 'per_side' | 'alternating'
-      loadMode: 'bodyweight',    // 'bodyweight' | 'weighted' | 'assisted'
+      unilateralMode: 'classic',
+      loadMode: 'bodyweight',
       weightKg: 10,
       weightType: 'Haltères',
-      assistType: 'band',        // 'band' | 'counterweight'
+      assistType: 'band',
       assistBand: 'Moyen',
       assistKg: 15
     };
@@ -1025,6 +1294,15 @@
       note: ''
     };
 
+    let actModalState = {
+      editingId: null,
+      dateStr: getTodayDateInput(),
+      type: 'mobility',
+      label: '',
+      duration: 10,
+      note: ''
+    };
+
     let currentProposal = null;
 
     let timerState = {
@@ -1039,6 +1317,15 @@
       snapshot: null
     };
 
+    let freeTimerState = {
+      running: false,
+      paused: false,
+      intervalId: null,
+      totalSeconds: 600,
+      secondsLeft: 600,
+      snapshot: null
+    };
+
     let summaryState = {
       feeling: 'controlled',
       completedMinutes: 0,
@@ -1048,7 +1335,7 @@
     };
 
     /*************************************************************************
-     * 4. UTILITAIRES PERSISTANCE, EXERCICES, DATES & AUDIO
+     * 4. UTILITAIRES PERSISTANCE, DATES, EXERCICES & AUDIO
      *************************************************************************/
     function loadJSON(key, fallback) {
       try {
@@ -1076,6 +1363,15 @@
       saveJSON(STORAGE_KEY_HISTORY, historyData);
     }
 
+    function sortActivitiesChronologically() {
+      activitiesData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    }
+
+    function saveActivities() {
+      sortActivitiesChronologically();
+      saveJSON(STORAGE_KEY_ACTIVITIES, activitiesData);
+    }
+
     function getTodayDateInput() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -1084,6 +1380,38 @@
     function getLocalDateKey(isoOrDate) {
       const d = new Date(isoOrDate);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDailyStatsMap() {
+      const map = {};
+      const ensure = (k) => {
+        if (!map[k]) {
+          map[k] = { totalMinutes: 0, emoms: [], activities: [], types: new Set(), validated: false };
+        }
+        return map[k];
+      };
+
+      historyData.forEach(s => {
+        const k = getLocalDateKey(s.date);
+        const entry = ensure(k);
+        entry.emoms.push(s);
+        entry.totalMinutes += (s.duration || 0);
+        entry.types.add('emom');
+        entry.types.add(s.category);
+      });
+
+      activitiesData.forEach(a => {
+        const k = getLocalDateKey(a.date);
+        const entry = ensure(k);
+        entry.activities.push(a);
+        entry.totalMinutes += (a.duration || 0);
+        entry.types.add(a.type || 'other');
+      });
+
+      Object.values(map).forEach(entry => {
+        entry.validated = entry.totalMinutes >= 10;
+      });
+      return map;
     }
 
     function getAllPatternsFlat() {
@@ -1184,22 +1512,26 @@
      * 5. WAKE LOCK API (ANTI-MISE EN VEILLE)
      *************************************************************************/
     async function requestWakeLock() {
-      const badge = document.getElementById('timer-wakelock-badge');
+      const emomBadge = document.getElementById('timer-wakelock-badge');
+      const freeBadge = document.getElementById('ftimer-wakelock-badge');
       if (!('wakeLock' in navigator)) return;
       try {
         wakeLock = await navigator.wakeLock.request('screen');
-        badge.classList.remove('hidden');
+        emomBadge.classList.remove('hidden');
+        freeBadge.classList.remove('hidden');
         wakeLock.addEventListener('release', () => {
-          badge.classList.add('hidden');
+          emomBadge.classList.add('hidden');
+          freeBadge.classList.add('hidden');
         });
       } catch (e) {
-        badge.classList.add('hidden');
+        emomBadge.classList.add('hidden');
+        freeBadge.classList.add('hidden');
       }
     }
 
     async function releaseWakeLock() {
-      const badge = document.getElementById('timer-wakelock-badge');
-      badge.classList.add('hidden');
+      document.getElementById('timer-wakelock-badge').classList.add('hidden');
+      document.getElementById('ftimer-wakelock-badge').classList.add('hidden');
       if (wakeLock) {
         try {
           await wakeLock.release();
@@ -1211,35 +1543,84 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && timerState.running && !timerState.paused) {
+      if (document.visibilityState === 'visible' && ((timerState.running && !timerState.paused) || (freeTimerState.running && !freeTimerState.paused))) {
         requestWakeLock();
       }
     });
 
     /*************************************************************************
-     * 6. STREAK & CYCLE DES 8 PATTERNS & PROPOSITION INTELLIGENTE
+     * 6. STREAK (>= 10 MIN/JOUR), WIDGET DU JOUR & PROPOSITION INTELLIGENTE
      *************************************************************************/
     function computeStreak() {
-      if (historyData.length === 0) return 0;
-      const uniqueDays = new Set(historyData.map(s => getLocalDateKey(s.date)));
+      const dailyMap = getDailyStatsMap();
+      const validatedDays = new Set(Object.keys(dailyMap).filter(k => dailyMap[k].validated));
+      if (validatedDays.size === 0) return 0;
+
       const today = new Date();
       let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
       let key = getLocalDateKey(cursor);
 
-      // Si pas encore fait aujourd'hui, vérifier à partir d'hier
-      if (!uniqueDays.has(key)) {
+      if (!validatedDays.has(key)) {
         cursor.setDate(cursor.getDate() - 1);
         key = getLocalDateKey(cursor);
-        if (!uniqueDays.has(key)) return 0;
+        if (!validatedDays.has(key)) return 0;
       }
 
       let streak = 0;
-      while (uniqueDays.has(key)) {
+      while (validatedDays.has(key)) {
         streak++;
         cursor.setDate(cursor.getDate() - 1);
         key = getLocalDateKey(cursor);
       }
       return streak;
+    }
+
+    function computeBestStreak() {
+      const dailyMap = getDailyStatsMap();
+      const keys = Object.keys(dailyMap).filter(k => dailyMap[k].validated).sort();
+      if (keys.length === 0) return 0;
+
+      let best = 1;
+      let current = 1;
+      for (let i = 1; i < keys.length; i++) {
+        const prev = new Date(keys[i - 1] + 'T12:00:00');
+        const curr = new Date(keys[i] + 'T12:00:00');
+        const diffDays = Math.round((curr - prev) / 86400000);
+        if (diffDays === 1) {
+          current++;
+          if (current > best) best = current;
+        } else {
+          current = 1;
+        }
+      }
+      return best;
+    }
+
+    function renderDailyGoalWidget() {
+      const dailyMap = getDailyStatsMap();
+      const todayKey = getTodayDateInput();
+      const todayStats = dailyMap[todayKey] || { totalMinutes: 0, validated: false };
+      const mins = todayStats.totalMinutes;
+      const pct = Math.min(100, Math.round((mins / 10) * 100));
+
+      const badge = document.getElementById('daily-goal-badge');
+      const bar = document.getElementById('daily-goal-bar');
+      const card = document.getElementById('daily-goal-card');
+
+      if (todayStats.validated) {
+        badge.textContent = `✓ Validé (${mins} min)`;
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        bar.className = 'h-full bg-emerald-400 transition-all duration-300 rounded-full';
+        card.classList.add('border-emerald-500/35');
+        card.classList.remove('border-zinc-800/90');
+      } else {
+        badge.textContent = `${mins} / 10 min`;
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700';
+        bar.className = 'h-full bg-orange-500 transition-all duration-300 rounded-full';
+        card.classList.remove('border-emerald-500/35');
+        card.classList.add('border-zinc-800/90');
+      }
+      bar.style.width = `${pct}%`;
     }
 
     function computeProposal() {
@@ -1312,7 +1693,6 @@
           nextReps = Math.min(10, lastSession.reps + 1);
           reason = `Durée confortable (${lastSession.duration} min) : on ajoute +1 rep/min (${nextReps} reps).`;
         } else {
-          // Déjà à 10 reps
           if (curIdx >= 0 && curIdx < patternExercises.length - 1) {
             const harderEx = patternExercises[curIdx + 1];
             nextExId = harderEx.id;
@@ -1323,15 +1703,15 @@
               nextWeightKg = nextWeightKg > 0 ? nextWeightKg : 10;
               nextWeightType = harderEx.defaultWeightType || 'Haltères';
             }
-            reason = `10 reps maîtrisées sur ${curEx.name} ! Passage au niveau supérieur (${harderEx.name}) en redescendant à 4 reps (règle vidéo).`;
+            reason = `10 reps maîtrisées sur ${curEx.name} ! Passage au niveau supérieur (${harderEx.name}) en redescendant à 4 reps.`;
           } else if (nextLoadMode !== 'weighted') {
             nextLoadMode = 'weighted';
             nextWeightKg = 5;
             nextReps = 4;
-            reason = `10 reps poids du corps maîtrisées ! Ajout de +5 kg en redescendant à 4 reps/min pour repartir proprement.`;
+            reason = `10 reps poids du corps maîtrisées ! Ajout de +5 kg en redescendant à 4 reps/min.`;
           } else if (lastSession.duration < 30) {
             nextDur = Math.min(60, lastSession.duration + 5);
-            reason = `10 reps lestées faciles : on allonge la durée (+5 min → ${nextDur} min) ou ajoute du lest.`;
+            reason = `10 reps lestées faciles : on allonge la durée (+5 min → ${nextDur} min).`;
           } else {
             nextWeightKg = (lastSession.weightKg || 0) + 2;
             nextReps = 4;
@@ -1346,10 +1726,9 @@
           reason = `Séance précédente solide à 60 min : consolide ce volume.`;
         }
       } else {
-        // hard
         if (lastSession.reps > 1) {
           nextReps = lastSession.reps - 1;
-          reason = `Dernière séance dure/limite : on réduit d'1 rep (${nextReps} reps) pour rester sous-maximal sans échec.`;
+          reason = `Dernière séance dure/limite : on réduit d'1 rep (${nextReps} reps) pour rester sous-maximal.`;
         } else {
           reason = `Dernière séance limite : on maintient le format pour consolider la technique.`;
         }
@@ -1378,17 +1757,12 @@
     function renderCycleAndProposal() {
       currentProposal = computeProposal();
 
-      // 1. Bandeau 8 Patterns (vérifier les 8 dernières séances ou le cycle en cours)
       const allPatterns = getAllPatternsFlat();
-      // On regarde depuis la dernière fois que tous les 8 ont été faits, ou simplement les 8 dernières séances uniques
       const doneInCycle = new Set();
       for (let i = 0; i < historyData.length; i++) {
         doneInCycle.add(historyData[i].patternId);
         if (doneInCycle.size === 8) {
-          // Cycle complet atteint, on repart à zéro visuellement si > 0
-          if (i < historyData.length) {
-            doneInCycle.clear();
-          }
+          doneInCycle.clear();
           break;
         }
       }
@@ -1423,7 +1797,6 @@
         strip.appendChild(btn);
       });
 
-      // 2. Carte Proposition
       const catLabel = BASE_EXERCISE_DB[currentProposal.category].label;
       document.getElementById('proposal-badge').textContent = catLabel;
       document.getElementById('proposal-title').textContent = `${currentProposal.exerciseName} (Niv. ${currentProposal.level})`;
@@ -1488,8 +1861,18 @@
     /*************************************************************************
      * 8. FORMULAIRE DE CONFIGURATION DE SÉANCE
      *************************************************************************/
+    function applyExerciseDefaultLoad(ex) {
+      if (ex.defaultWeighted) {
+        formState.loadMode = 'weighted';
+        if (ex.defaultWeightType) formState.weightType = ex.defaultWeightType;
+      } else if (ex.defaultAssisted) {
+        formState.loadMode = 'assisted';
+      } else {
+        formState.loadMode = 'bodyweight';
+      }
+    }
+
     function renderWorkoutForm() {
-      // Catégories
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.dataset.cat === formState.category;
         btn.className = `cat-btn py-3 rounded-xl font-bold text-sm border transition active:scale-95 ${
@@ -1504,7 +1887,6 @@
         formState.patternId = catObj.patterns[0].id;
       }
 
-      // Patterns
       const patternContainer = document.getElementById('pattern-selector');
       patternContainer.innerHTML = '';
       catObj.patterns.forEach(p => {
@@ -1528,7 +1910,6 @@
         patternContainer.appendChild(btn);
       });
 
-      // Exercices
       const exList = getExercisesForPattern(formState.category, formState.patternId);
       if (!exList.some(e => e.id === formState.exerciseId)) {
         formState.exerciseId = exList[0].id;
@@ -1565,16 +1946,13 @@
         exContainer.appendChild(btn);
       });
 
-      // PR Card
       renderPRCard();
 
-      // Profil de séance
       const prof = computeSessionProfile(formState.duration, formState.reps);
       const profBadge = document.getElementById('session-profile-badge');
       profBadge.textContent = prof.label;
       profBadge.className = `text-[11px] font-extrabold px-2.5 py-1 rounded-full border ${prof.cls}`;
 
-      // Durée & Raccourcis
       document.getElementById('duration-display').textContent = formState.duration;
       document.getElementById('duration-slider').value = formState.duration;
       document.querySelectorAll('.dur-preset-btn').forEach(btn => {
@@ -1584,7 +1962,6 @@
         }`;
       });
 
-      // Reps
       document.getElementById('reps-display').textContent = formState.reps;
       const repsGrid = document.getElementById('reps-grid');
       repsGrid.innerHTML = '';
@@ -1605,7 +1982,6 @@
         repsGrid.appendChild(btn);
       }
 
-      // Unilatéral
       document.querySelectorAll('.uni-btn').forEach(btn => {
         const active = btn.dataset.uni === formState.unilateralMode;
         btn.className = `uni-btn py-2.5 px-2 rounded-xl text-[11px] font-bold border transition active:scale-95 ${
@@ -1613,14 +1989,12 @@
         }`;
       });
 
-      // Volume prévu
       document.getElementById('total-volume-preview').textContent = computeEffectiveVolume(
         formState.duration,
         formState.reps,
         formState.unilateralMode
       );
 
-      // Mode Charge (3 onglets)
       document.querySelectorAll('.lmode-btn').forEach(btn => {
         const active = btn.dataset.lmode === formState.loadMode;
         btn.className = `lmode-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
@@ -1657,19 +2031,397 @@
       });
     }
 
-    function applyExerciseDefaultLoad(ex) {
-      if (ex.defaultWeighted) {
-        formState.loadMode = 'weighted';
-        if (ex.defaultWeightType) formState.weightType = ex.defaultWeightType;
-      } else if (ex.defaultAssisted) {
-        formState.loadMode = 'assisted';
+    /*************************************************************************
+     * 9. ONGLET OBJECTIF 2027 (VUES MOIS & ANNÉE 365J + DÉTAIL JOUR)
+     *************************************************************************/
+    function renderGoal2027() {
+      const dailyMap = getDailyStatsMap();
+      let days2027Validated = 0;
+      let countEmom = 0;
+      let countMob = 0;
+      let countJump = 0;
+      let countOther = 0;
+
+      Object.entries(dailyMap).forEach(([dateKey, stats]) => {
+        if (dateKey.startsWith('2027-') && stats.validated) {
+          days2027Validated++;
+        }
+      });
+
+      historyData.forEach(s => {
+        if (getLocalDateKey(s.date).startsWith('2027-')) countEmom++;
+      });
+      activitiesData.forEach(a => {
+        if (getLocalDateKey(a.date).startsWith('2027-')) {
+          if (a.type === 'mobility') countMob++;
+          else if (a.type === 'jumprope') countJump++;
+          else countOther++;
+        }
+      });
+
+      const pct = Math.min(100, Math.round((days2027Validated / 365) * 1000) / 10);
+      document.getElementById('g2027-days-count').textContent = days2027Validated;
+      document.getElementById('g2027-percent').textContent = `${pct}%`;
+      document.getElementById('g2027-progress-bar').style.width = `${pct}%`;
+      document.getElementById('g2027-streak').textContent = `${computeStreak()}j 🔥`;
+      document.getElementById('g2027-best-streak').textContent = `${computeBestStreak()}j 🏆`;
+      document.getElementById('g2027-dist-emom').textContent = countEmom;
+      document.getElementById('g2027-dist-mobility').textContent = countMob;
+      document.getElementById('g2027-dist-jumprope').textContent = countJump;
+      document.getElementById('g2027-dist-other').textContent = countOther;
+
+      const btnMonth = document.getElementById('btn-2027-view-month');
+      const btnYear = document.getElementById('btn-2027-view-year');
+      btnMonth.className = `py-2.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+        cal2027ViewMode === 'month' ? 'bg-emerald-500 text-zinc-950 border-emerald-400' : 'bg-[#16161C] text-zinc-400 border-zinc-800'
+      }`;
+      btnYear.className = `py-2.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+        cal2027ViewMode === 'year' ? 'bg-emerald-500 text-zinc-950 border-emerald-400' : 'bg-[#16161C] text-zinc-400 border-zinc-800'
+      }`;
+
+      document.getElementById('cal2027-month-view').classList.toggle('hidden', cal2027ViewMode !== 'month');
+      document.getElementById('cal2027-year-view').classList.toggle('hidden', cal2027ViewMode !== 'year');
+
+      if (cal2027ViewMode === 'month') {
+        renderCal2027Month(dailyMap);
       } else {
-        formState.loadMode = 'bodyweight';
+        renderCal2027Year(dailyMap);
       }
     }
 
+    function renderCal2027Month(dailyMap) {
+      const year = cal2027MonthDate.getFullYear();
+      const month = cal2027MonthDate.getMonth();
+      document.getElementById('cal2027-month-label').textContent = cal2027MonthDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+      const firstDayOfWeek = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = getTodayDateInput();
+      const grid = document.getElementById('cal2027-month-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'h-12';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const stats = dailyMap[k];
+        const isToday = k === todayKey;
+        const validated = stats && stats.validated;
+        const partial = stats && !stats.validated && stats.totalMinutes > 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'bg-zinc-900/70 border-zinc-800/70 text-zinc-400';
+        if (validated) {
+          cls = 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200';
+        } else if (partial) {
+          cls = 'bg-amber-500/15 border-amber-500/40 text-amber-200';
+        }
+
+        const dots = [];
+        if (stats) {
+          if (stats.types.has('emom')) dots.push('bg-orange-400');
+          if (stats.types.has('mobility')) dots.push('bg-purple-400');
+          if (stats.types.has('jumprope')) dots.push('bg-cyan-400');
+          if (stats.types.has('cardio') || stats.types.has('other')) dots.push('bg-pink-400');
+        }
+
+        btn.className = `h-12 rounded-xl border flex flex-col items-center justify-center transition active:scale-95 ${cls} ${isToday ? 'ring-2 ring-white/80' : ''}`;
+        btn.innerHTML = `
+          <span class="text-xs font-black leading-none">${validated ? '✓' : day}</span>
+          <span class="text-[9px] font-bold leading-none mt-0.5 opacity-80">${stats && stats.totalMinutes > 0 ? stats.totalMinutes + 'm' : ''}</span>
+          ${dots.length > 0 ? `<div class="flex gap-0.5 mt-0.5">${dots.map(c => `<span class="w-1 h-1 rounded-full ${c}"></span>`).join('')}</div>` : ''}
+        `;
+        btn.onclick = () => openDayDetailModal(k);
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderCal2027Year(dailyMap) {
+      const container = document.getElementById('cal2027-year-grid');
+      container.innerHTML = '';
+      const todayKey = getTodayDateInput();
+      const monthNames = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+
+      for (let m = 0; m < 12; m++) {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-[#16161C] border border-zinc-800 p-2.5 space-y-1.5';
+
+        const firstDayOfWeek = (new Date(2027, m, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(2027, m + 1, 0).getDate();
+        let validatedCount = 0;
+
+        let cellsHtml = '';
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          cellsHtml += '<div class="w-full aspect-square"></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const k = `2027-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const stats = dailyMap[k];
+          const isToday = k === todayKey;
+          let bg = 'bg-zinc-900 border-zinc-800/80';
+          if (stats && stats.validated) {
+            validatedCount++;
+            bg = stats.totalMinutes >= 20
+              ? 'bg-emerald-400 border-emerald-300'
+              : 'bg-emerald-500/65 border-emerald-500/80';
+          } else if (stats && stats.totalMinutes > 0) {
+            bg = 'bg-amber-500/40 border-amber-500/60';
+          }
+          cellsHtml += `<button type="button" data-yday="${k}" class="year-day-btn w-full aspect-square rounded-[4px] border ${bg} ${isToday ? 'ring-1 ring-white' : ''} active:scale-90" title="${k}"></button>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-white">${monthNames[m]}</span>
+            <span class="text-[10px] font-bold ${validatedCount > 0 ? 'text-emerald-400' : 'text-zinc-500'}">${validatedCount}/${daysInMonth}</span>
+          </div>
+          <div class="grid grid-cols-7 gap-0.5">${cellsHtml}</div>
+        `;
+        container.appendChild(card);
+      }
+
+      document.querySelectorAll('.year-day-btn').forEach(btn => {
+        btn.onclick = () => openDayDetailModal(btn.dataset.yday);
+      });
+    }
+
+    function openDayDetailModal(dateKey) {
+      selectedDayKey = dateKey;
+      const dailyMap = getDailyStatsMap();
+      const stats = dailyMap[dateKey] || { totalMinutes: 0, emoms: [], activities: [], validated: false };
+
+      const dObj = new Date(dateKey + 'T12:00:00');
+      document.getElementById('day-detail-date').textContent = dObj.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      const statusEl = document.getElementById('day-detail-status');
+      if (stats.validated) {
+        statusEl.textContent = `✓ Jour validé — ${stats.totalMinutes} min`;
+        statusEl.className = 'inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        statusEl.textContent = `${stats.totalMinutes} / 10 min`;
+        statusEl.className = 'inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700';
+      }
+
+      const listEl = document.getElementById('day-detail-list');
+      if (stats.emoms.length === 0 && stats.activities.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-zinc-500 italic py-3 text-center">Aucune activité enregistrée ce jour-là.</p>';
+      } else {
+        listEl.innerHTML = '';
+        stats.emoms.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div>
+              <span class="text-[10px] font-black uppercase text-orange-400">EMOM • ${BASE_EXERCISE_DB[s.category]?.label || s.category}</span>
+              <p class="text-xs font-bold text-white mt-0.5">${s.exerciseName} (${s.duration} min × ${s.reps})</p>
+            </div>
+            <button type="button" data-dd-del-emom="${s.id}" class="text-xs font-bold text-zinc-500 hover:text-red-400 px-2 py-1">✕</button>
+          `;
+          listEl.appendChild(row);
+        });
+        stats.activities.forEach(a => {
+          const meta = ACTIVITY_TYPE_META[a.type] || ACTIVITY_TYPE_META.other;
+          const displayTitle = a.label || a.title || meta.defaultTitle;
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div>
+              <span class="text-[10px] font-black uppercase text-emerald-400">${meta.icon} ${meta.label}</span>
+              <p class="text-xs font-bold text-white mt-0.5">${displayTitle} (${a.duration} min)</p>
+            </div>
+            <button type="button" data-dd-del-act="${a.id}" class="text-xs font-bold text-zinc-500 hover:text-red-400 px-2 py-1">✕</button>
+          `;
+          listEl.appendChild(row);
+        });
+
+        listEl.querySelectorAll('[data-dd-del-emom]').forEach(btn => {
+          btn.onclick = () => {
+            historyData = historyData.filter(s => s.id !== btn.dataset.ddDelEmom);
+            saveHistory();
+            renderAll();
+            openDayDetailModal(dateKey);
+            showToast('EMOM supprimé');
+          };
+        });
+        listEl.querySelectorAll('[data-dd-del-act]').forEach(btn => {
+          btn.onclick = () => {
+            activitiesData = activitiesData.filter(a => a.id !== btn.dataset.ddDelAct);
+            saveActivities();
+            renderAll();
+            openDayDetailModal(dateKey);
+            showToast('Activité supprimée');
+          };
+        });
+      }
+
+      document.getElementById('day-detail-modal').classList.remove('hidden');
+    }
+
     /*************************************************************************
-     * 9. HISTORIQUE, CALENDRIER HEATMAP & STATS
+     * 10. MODALE ACTIVITÉ LIBRE & MINUTEUR PLEIN ÉCRAN
+     *************************************************************************/
+    function openActivityModal({ existing = null, defaultType = 'mobility', defaultDuration = 10, defaultDate = null } = {}) {
+      if (existing) {
+        actModalState = {
+          editingId: existing.id,
+          dateStr: getLocalDateKey(existing.date),
+          type: existing.type || 'other',
+          label: existing.label || existing.title || '',
+          duration: existing.duration || 10,
+          note: existing.note || ''
+        };
+        document.getElementById('act-modal-title').textContent = "Modifier l'activité";
+      } else {
+        actModalState = {
+          editingId: null,
+          dateStr: defaultDate || getTodayDateInput(),
+          type: defaultType,
+          label: '',
+          duration: defaultDuration,
+          note: ''
+        };
+        document.getElementById('act-modal-title').textContent = 'Activité physique';
+      }
+
+      document.getElementById('act-date-input').value = actModalState.dateStr;
+      document.getElementById('act-custom-title').value = actModalState.type === 'other' ? actModalState.label : '';
+      document.getElementById('act-duration-input').value = actModalState.duration;
+      document.getElementById('act-note-input').value = actModalState.note;
+      renderActivityModal();
+      document.getElementById('activity-modal').classList.remove('hidden');
+    }
+
+    function renderActivityModal() {
+      document.querySelectorAll('.act-type-btn').forEach(btn => {
+        const active = btn.dataset.acttype === actModalState.type;
+        btn.className = `act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95 ${
+          active ? 'bg-emerald-500/20 border-emerald-500 text-emerald-200' : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+        }`;
+      });
+      document.getElementById('act-custom-title-wrap').classList.toggle('hidden', actModalState.type !== 'other');
+
+      document.querySelectorAll('.act-dur-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.actdur, 10) === parseInt(actModalState.duration, 10);
+        btn.className = `act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
+          active ? 'bg-emerald-500 text-zinc-950 border-emerald-400' : 'bg-zinc-900 text-zinc-300 border-zinc-800'
+        }`;
+      });
+    }
+
+    function saveActivityEntry({ editingId = null, dateStr, type, label, duration, note }) {
+      const meta = ACTIVITY_TYPE_META[type] || ACTIVITY_TYPE_META.other;
+      const cleanDur = Math.max(1, parseInt(duration, 10) || 10);
+      const cleanLabel = (type === 'other' && label && label.trim()) ? label.trim() : meta.defaultTitle;
+      const isoDate = new Date(`${dateStr || getTodayDateInput()}T12:00:00`).toISOString();
+
+      const entry = {
+        id: editingId || ('act_' + Date.now()),
+        date: isoDate,
+        type,
+        label: cleanLabel,
+        duration: cleanDur,
+        note: (note || '').trim()
+      };
+
+      if (editingId) {
+        const idx = activitiesData.findIndex(a => a.id === editingId);
+        if (idx !== -1) activitiesData[idx] = entry;
+      } else {
+        activitiesData.push(entry);
+      }
+      saveActivities();
+      renderAll();
+    }
+
+    function startFreeTimer() {
+      const dur = Math.max(1, parseInt(document.getElementById('act-duration-input').value, 10) || 10);
+      const type = actModalState.type;
+      const meta = ACTIVITY_TYPE_META[type] || ACTIVITY_TYPE_META.other;
+      const customT = document.getElementById('act-custom-title').value.trim();
+      const label = (type === 'other' && customT) ? customT : meta.defaultTitle;
+
+      freeTimerState = {
+        running: true,
+        paused: false,
+        intervalId: null,
+        totalSeconds: dur * 60,
+        secondsLeft: dur * 60,
+        snapshot: {
+          dateStr: document.getElementById('act-date-input').value || getTodayDateInput(),
+          type,
+          label,
+          duration: dur,
+          note: document.getElementById('act-note-input').value.trim()
+        }
+      };
+
+      document.getElementById('activity-modal').classList.add('hidden');
+      const badge = document.getElementById('ftimer-type-badge');
+      badge.textContent = `${meta.icon} ${meta.label.toUpperCase()}`;
+      badge.className = `text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${meta.badgeCls}`;
+      document.getElementById('ftimer-title').textContent = label;
+      document.getElementById('ftimer-target-label').textContent = `${dur} min`;
+      document.getElementById('btn-ftimer-pause').textContent = 'Pause';
+      updateFreeTimerUI();
+      document.getElementById('free-timer-overlay').classList.remove('hidden');
+
+      requestWakeLock();
+      playBeep(880, 160, 0.22);
+      freeTimerState.intervalId = setInterval(tickFreeTimer, 1000);
+    }
+
+    function tickFreeTimer() {
+      if (!freeTimerState.running || freeTimerState.paused) return;
+      freeTimerState.secondsLeft -= 1;
+
+      if (freeTimerState.secondsLeft > 0 && freeTimerState.secondsLeft <= 3) {
+        playBeep(520, 90, 0.18);
+      }
+      if (freeTimerState.secondsLeft <= 0) {
+        playBeep(1046, 200, 0.28);
+        setTimeout(() => playBeep(1318, 300, 0.28), 220);
+        finishFreeTimer(true);
+        return;
+      }
+      updateFreeTimerUI();
+    }
+
+    function updateFreeTimerUI() {
+      const m = Math.floor(freeTimerState.secondsLeft / 60);
+      const s = freeTimerState.secondsLeft % 60;
+      document.getElementById('ftimer-clock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('ftimer-status').textContent = freeTimerState.paused ? 'EN PAUSE' : 'EN COURS';
+      const ring = document.getElementById('ftimer-ring');
+      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - freeTimerState.secondsLeft / freeTimerState.totalSeconds);
+    }
+
+    function finishFreeTimer(completedAll) {
+      if (freeTimerState.intervalId) {
+        clearInterval(freeTimerState.intervalId);
+        freeTimerState.intervalId = null;
+      }
+      freeTimerState.running = false;
+      releaseWakeLock();
+      document.getElementById('free-timer-overlay').classList.add('hidden');
+
+      const elapsedMin = completedAll
+        ? freeTimerState.snapshot.duration
+        : Math.max(1, Math.round((freeTimerState.totalSeconds - freeTimerState.secondsLeft) / 60));
+
+      saveActivityEntry({
+        ...freeTimerState.snapshot,
+        duration: elapsedMin
+      });
+      showToast(`✓ ${freeTimerState.snapshot.label} (${elapsedMin} min) validée !`);
+    }
+
+    /*************************************************************************
+     * 11. HISTORIQUE, CALENDRIER HEATMAP & STATS
      *************************************************************************/
     function renderCalendar() {
       const year = calViewDate.getFullYear();
@@ -1677,15 +2429,8 @@
       const monthName = calViewDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
       document.getElementById('cal-month-label').textContent = monthName;
 
-      // Mapper les séances par jour YYYY-MM-DD
-      const dayMap = {};
-      historyData.forEach(s => {
-        const k = getLocalDateKey(s.date);
-        if (!dayMap[k]) dayMap[k] = new Set();
-        dayMap[k].add(s.category);
-      });
-
-      const firstDayOfWeek = (new Date(year, month, 1).getDay() + 6) % 7; // 0 = Lundi
+      const dailyMap = getDailyStatsMap();
+      const firstDayOfWeek = (new Date(year, month, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const todayKey = getTodayDateInput();
 
@@ -1694,40 +2439,52 @@
 
       for (let i = 0; i < firstDayOfWeek; i++) {
         const empty = document.createElement('div');
-        empty.className = 'h-9';
+        empty.className = 'h-10';
         grid.appendChild(empty);
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
         const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const cats = dayMap[k] ? Array.from(dayMap[k]) : [];
+        const stats = dailyMap[k];
         const isToday = k === todayKey;
+        const validated = stats && stats.validated;
+        const hasActivity = stats && stats.totalMinutes > 0;
 
-        const cell = document.createElement('div');
+        const cell = document.createElement('button');
+        cell.type = 'button';
         let bgCls = 'bg-zinc-900/70 border-zinc-800/70 text-zinc-400';
-        if (cats.length === 1) {
-          if (cats[0] === 'push') bgCls = 'bg-orange-500/25 border-orange-500/60 text-orange-200 font-black';
-          else if (cats[0] === 'pull') bgCls = 'bg-sky-500/25 border-sky-500/60 text-sky-200 font-black';
-          else if (cats[0] === 'legs') bgCls = 'bg-emerald-500/25 border-emerald-500/60 text-emerald-200 font-black';
-        } else if (cats.length > 1) {
-          bgCls = 'bg-gradient-to-br from-orange-500/30 via-sky-500/30 to-emerald-500/30 border-white/40 text-white font-black';
+        if (validated) {
+          bgCls = 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-black';
+        } else if (hasActivity) {
+          bgCls = 'bg-amber-500/15 border-amber-500/40 text-amber-200 font-bold';
         }
 
-        const dotsHtml = cats.length > 0
-          ? `<div class="flex gap-0.5 mt-0.5">${cats.map(c => `<span class="w-1.5 h-1.5 rounded-full ${c === 'push' ? 'bg-orange-400' : c === 'pull' ? 'bg-sky-400' : 'bg-emerald-400'}"></span>`).join('')}</div>`
+        const dots = [];
+        if (stats) {
+          if (stats.types.has('push')) dots.push('bg-orange-400');
+          if (stats.types.has('pull')) dots.push('bg-sky-400');
+          if (stats.types.has('legs')) dots.push('bg-emerald-400');
+          if (stats.types.has('mobility') || stats.types.has('jumprope') || stats.types.has('cardio') || stats.types.has('other')) {
+            dots.push('bg-purple-400');
+          }
+        }
+        const dotsHtml = dots.length > 0
+          ? `<div class="flex gap-0.5 mt-0.5">${dots.slice(0, 4).map(c => `<span class="w-1.5 h-1.5 rounded-full ${c}"></span>`).join('')}</div>`
           : '';
 
-        cell.className = `h-9 rounded-xl border flex flex-col items-center justify-center text-xs ${bgCls} ${isToday ? 'ring-2 ring-white/70' : ''}`;
-        cell.innerHTML = `<span class="leading-none">${day}</span>${dotsHtml}`;
+        cell.className = `h-10 rounded-xl border flex flex-col items-center justify-center text-xs transition active:scale-95 ${bgCls} ${isToday ? 'ring-2 ring-white/70' : ''}`;
+        cell.innerHTML = `<span class="leading-none">${validated ? '✓' : day}</span>${dotsHtml}`;
+        cell.onclick = () => openDayDetailModal(k);
         grid.appendChild(cell);
       }
     }
 
     function renderHistory() {
       sortHistoryChronologically();
+      sortActivitiesChronologically();
       const streak = computeStreak();
-      const totalSessions = historyData.length;
-      const totalMinutes = historyData.reduce((acc, s) => acc + (s.duration || 0), 0);
+      const totalSessions = historyData.length + activitiesData.length;
+      const totalMinutes = historyData.reduce((acc, s) => acc + (s.duration || 0), 0) + activitiesData.reduce((acc, a) => acc + (a.duration || 0), 0);
       const totalReps = historyData.reduce((acc, s) => acc + (s.totalReps || 0), 0);
 
       document.getElementById('header-streak-val').textContent = `${streak}j`;
@@ -1741,19 +2498,30 @@
 
       document.querySelectorAll('.hist-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === historyFilter;
-        btn.className = `hist-filter-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
+        btn.className = `hist-filter-btn py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 ${
           active ? 'bg-orange-500 text-white border-orange-400' : 'bg-[#16161C] text-zinc-400 border-zinc-800'
         }`;
       });
 
-      const filtered = historyFilter === 'all' ? historyData : historyData.filter(s => s.category === historyFilter);
+      const unified = [
+        ...historyData.map(s => ({ ...s, _kind: 'emom' })),
+        ...activitiesData.map(a => ({ ...a, _kind: 'activity' }))
+      ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+      let filtered = unified;
+      if (historyFilter === 'activities') {
+        filtered = unified.filter(item => item._kind === 'activity');
+      } else if (historyFilter !== 'all') {
+        filtered = unified.filter(item => item._kind === 'emom' && item.category === historyFilter);
+      }
+
       const list = document.getElementById('history-list');
 
       if (filtered.length === 0) {
         list.innerHTML = `
           <div class="rounded-2xl bg-[#16161C] border border-zinc-800/80 p-8 text-center">
-            <p class="text-zinc-400 text-sm font-medium">${historyData.length === 0 ? 'Aucune séance enregistrée.' : 'Aucune séance dans cette catégorie.'}</p>
-            <p class="text-zinc-500 text-xs mt-1">Lance un EMOM ou saisis une séance passée !</p>
+            <p class="text-zinc-400 text-sm font-medium">${unified.length === 0 ? 'Aucune séance enregistrée.' : 'Aucune séance dans cette catégorie.'}</p>
+            <p class="text-zinc-500 text-xs mt-1">Lance un EMOM, une mobilité ou saisis une séance passée !</p>
           </div>
         `;
         return;
@@ -1768,44 +2536,68 @@
       list.innerHTML = '';
       filtered.forEach(item => {
         const d = new Date(item.date);
-        const dateStr = item.manual
+        const dateStr = item.manual || item._kind === 'activity'
           ? d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
           : d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-        const f = feelingMap[item.feeling] || feelingMap.controlled;
-        const catLabel = BASE_EXERCISE_DB[item.category]?.label || item.category;
-        const loadStr = formatLoadBadge(item);
-        const uniStr = formatUnilateralLabel(item.unilateralMode);
 
         const card = document.createElement('div');
         card.className = 'rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-2.5';
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catLabel}</span>
-                <span class="text-xs text-zinc-500">${dateStr}</span>
-                ${item.manual ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-800/80 text-zinc-400">Passé</span>' : ''}
+
+        if (item._kind === 'activity') {
+          const meta = ACTIVITY_TYPE_META[item.type] || ACTIVITY_TYPE_META.other;
+          const displayTitle = item.label || item.title || meta.defaultTitle;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${meta.badgeCls}">${meta.icon} ${meta.label}</span>
+                  <span class="text-xs text-zinc-500">${dateStr}</span>
+                </div>
+                <h3 class="font-extrabold text-white text-base mt-1">${displayTitle}</h3>
               </div>
-              <h3 class="font-extrabold text-white text-base mt-1">${item.exerciseName}</h3>
+              <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">${item.duration} min</span>
             </div>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${f.cls} shrink-0">${f.label}</span>
-          </div>
+            ${item.note ? `<p class="text-xs text-zinc-400 italic bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-800/60">"${item.note}"</p>` : ''}
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" data-edit-act="${item.id}" class="btn-edit-act text-xs font-semibold text-zinc-400 hover:text-emerald-400 py-1 px-2">Modifier</button>
+              <button type="button" data-del-act="${item.id}" class="btn-del-act text-xs font-semibold text-zinc-500 hover:text-red-400 py-1 px-2">Supprimer</button>
+            </div>
+          `;
+        } else {
+          const f = feelingMap[item.feeling] || feelingMap.controlled;
+          const catLabel = BASE_EXERCISE_DB[item.category]?.label || item.category;
+          const loadStr = formatLoadBadge(item);
+          const uniStr = formatUnilateralLabel(item.unilateralMode);
 
-          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-zinc-300">
-            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800">${item.duration} min</span>
-            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800">${item.reps} reps/min</span>
-            <span class="px-2.5 py-1 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-300 font-bold">${item.totalReps} reps</span>
-            ${uniStr ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-purple-300">${uniStr}</span>` : ''}
-            ${loadStr ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-amber-300">${loadStr}</span>` : ''}
-          </div>
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catLabel}</span>
+                  <span class="text-xs text-zinc-500">${dateStr}</span>
+                  ${item.manual ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-800/80 text-zinc-400">Passé</span>' : ''}
+                </div>
+                <h3 class="font-extrabold text-white text-base mt-1">${item.exerciseName}</h3>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${f.cls} shrink-0">${f.label}</span>
+            </div>
 
-          ${item.note ? `<p class="text-xs text-zinc-400 italic bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-800/60">"${item.note}"</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-zinc-300">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800">${item.duration} min</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800">${item.reps} reps/min</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-300 font-bold">${item.totalReps} reps</span>
+              ${uniStr ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-purple-300">${uniStr}</span>` : ''}
+              ${loadStr ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-amber-300">${loadStr}</span>` : ''}
+            </div>
 
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" data-edit-id="${item.id}" class="btn-edit-history text-xs font-semibold text-zinc-400 hover:text-orange-400 py-1 px-2">Modifier</button>
-            <button type="button" data-del-id="${item.id}" class="btn-del-history text-xs font-semibold text-zinc-500 hover:text-red-400 py-1 px-2">Supprimer</button>
-          </div>
-        `;
+            ${item.note ? `<p class="text-xs text-zinc-400 italic bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-800/60">"${item.note}"</p>` : ''}
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" data-edit-id="${item.id}" class="btn-edit-history text-xs font-semibold text-zinc-400 hover:text-orange-400 py-1 px-2">Modifier</button>
+              <button type="button" data-del-id="${item.id}" class="btn-del-history text-xs font-semibold text-zinc-500 hover:text-red-400 py-1 px-2">Supprimer</button>
+            </div>
+          `;
+        }
         list.appendChild(card);
       });
 
@@ -1827,12 +2619,31 @@
           });
         };
       });
+
+      document.querySelectorAll('.btn-edit-act').forEach(btn => {
+        btn.onclick = () => {
+          const act = activitiesData.find(a => a.id === btn.dataset.editAct);
+          if (act) openActivityModal({ existing: act });
+        };
+      });
+
+      document.querySelectorAll('.btn-del-act').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.delAct;
+          showConfirm('Supprimer cette activité ?', 'Cette action est définitive.', () => {
+            activitiesData = activitiesData.filter(a => a.id !== id);
+            saveActivities();
+            renderAll();
+            showToast('Activité supprimée');
+          });
+        };
+      });
     }
 
     /*************************************************************************
-     * 10. MODALE : EMOM PASSÉ / MODIFICATION
+     * 12. MODALE : EMOM PASSÉ / MODIFICATION
      *************************************************************************/
-    function openPastModal(existingItem = null) {
+    function openPastModal(existingItem = null, defaultDate = null) {
       if (existingItem) {
         pastModalState = {
           editingId: existingItem.id,
@@ -1856,7 +2667,7 @@
       } else {
         pastModalState = {
           editingId: null,
-          dateStr: getTodayDateInput(),
+          dateStr: defaultDate || getTodayDateInput(),
           category: formState.category,
           patternId: formState.patternId,
           exerciseId: formState.exerciseId,
@@ -2007,7 +2818,7 @@
     }
 
     /*************************************************************************
-     * 11. TIMER EMOM PLEIN ÉCRAN + BILAN
+     * 13. TIMER EMOM PLEIN ÉCRAN + BILAN
      *************************************************************************/
     function startEmom() {
       const info = findExerciseInfo(formState.category, formState.patternId, formState.exerciseId);
@@ -2094,7 +2905,6 @@
       document.getElementById('timer-cumul-reps').textContent = timerState.completedReps;
       document.getElementById('timer-phase-label').textContent = timerState.paused ? 'EN PAUSE' : 'EMOM EN COURS';
 
-      // Bandeau Alterné (G / D)
       const sideBanner = document.getElementById('timer-side-banner');
       if (timerState.snapshot && timerState.snapshot.unilateralMode === 'alternating') {
         const isLeft = timerState.currentMinute % 2 === 1;
@@ -2161,7 +2971,7 @@
     }
 
     /*************************************************************************
-     * 12. GUIDE, ÉCHAUFFEMENT, EXERCICES PERSO & EXPORT/IMPORT
+     * 14. GUIDE, ÉCHAUFFEMENT, EXERCICES PERSO & EXPORT/IMPORT
      *************************************************************************/
     function renderWarmup() {
       const container = document.getElementById('warmup-list');
@@ -2255,6 +3065,7 @@
         app: 'The 1-10 Method Tracker',
         exportedAt: new Date().toISOString(),
         history: historyData,
+        activities: activitiesData,
         customExercises
       };
       downloadFile(`1-10-method-backup-${getTodayDateInput()}.json`, JSON.stringify(payload, null, 2), 'application/json');
@@ -2262,11 +3073,11 @@
     }
 
     function exportCSV() {
-      const headers = ['Date', 'Categorie', 'Pattern', 'Exercice', 'Duree_min', 'Reps_min', 'Total_Reps', 'Unilateral', 'Charge_Assistance', 'Ressenti', 'Notes'];
-      const rows = historyData.map(s => [
+      const headers = ['Date', 'Type', 'Categorie', 'Exercice_Activite', 'Duree_min', 'Reps_min', 'Total_Reps', 'Unilateral', 'Charge_Assistance', 'Ressenti', 'Notes'];
+      const emomRows = historyData.map(s => [
         getLocalDateKey(s.date),
+        'EMOM',
         s.category,
-        s.patternId,
         `"${(s.exerciseName || '').replace(/"/g, '""')}"`,
         s.duration,
         s.reps,
@@ -2276,18 +3087,36 @@
         s.feeling,
         `"${(s.note || '').replace(/"/g, '""')}"`
       ].join(','));
-      downloadFile(`1-10-method-historique-${getTodayDateInput()}.csv`, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+      const actRows = activitiesData.map(a => [
+        getLocalDateKey(a.date),
+        'ACTIVITE',
+        a.type,
+        `"${(a.label || a.title || '').replace(/"/g, '""')}"`,
+        a.duration,
+        '',
+        '',
+        '',
+        '',
+        '',
+        `"${(a.note || '').replace(/"/g, '""')}"`
+      ].join(','));
+      downloadFile(`1-10-method-historique-${getTodayDateInput()}.csv`, [headers.join(','), ...emomRows, ...actRows].join('\n'), 'text/csv;charset=utf-8;');
       showToast('Export CSV téléchargé');
     }
 
     function exportMarkdown() {
-      let md = `# Journal The 1-10 Method\n\n`;
-      md += `- **Séances :** ${historyData.length}\n- **Streak :** ${computeStreak()} jours\n\n`;
-      md += `| Date | Catégorie | Exercice | Format | Total | Charge | Ressenti |\n`;
-      md += `|---|---|---|---|---|---|---|\n`;
+      let md = `# Journal The 1-10 Method & Objectif 2027\n\n`;
+      md += `- **EMOMs :** ${historyData.length}\n- **Activités libres :** ${activitiesData.length}\n- **Streak (≥10 min/j) :** ${computeStreak()} jours (Record : ${computeBestStreak()} jours)\n\n`;
+      md += `## Séances EMOM\n| Date | Catégorie | Exercice | Format | Total | Charge | Ressenti |\n|---|---|---|---|---|---|---|\n`;
       historyData.forEach(s => {
         md += `| ${getLocalDateKey(s.date)} | ${s.category.toUpperCase()} | ${s.exerciseName} | ${s.duration}m × ${s.reps} | ${s.totalReps} | ${formatLoadBadge(s) || 'PDC'} | ${s.feeling} |\n`;
       });
+      if (activitiesData.length > 0) {
+        md += `\n## Activités libres (Mobilité / Corde / Autre)\n| Date | Type | Activité | Durée | Note |\n|---|---|---|---|---|\n`;
+        activitiesData.forEach(a => {
+          md += `| ${getLocalDateKey(a.date)} | ${a.type} | ${a.label || a.title || ''} | ${a.duration} min | ${a.note || ''} |\n`;
+        });
+      }
 
       try {
         const ta = document.createElement('textarea');
@@ -2304,11 +3133,11 @@
     }
 
     /*************************************************************************
-     * 13. NAVIGATION & RENDU GLOBAL & ÉVÉNEMENTS
+     * 15. NAVIGATION, RENDU GLOBAL & ÉVÉNEMENTS
      *************************************************************************/
     function switchTab(tabName) {
       activeTab = tabName;
-      ['workout', 'history', 'guide'].forEach(t => {
+      ['workout', '2027', 'history', 'guide'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2320,8 +3149,10 @@
     }
 
     function renderAll() {
+      renderDailyGoalWidget();
       renderCycleAndProposal();
       renderWorkoutForm();
+      renderGoal2027();
       renderHistory();
       renderWarmup();
       renderCustomExercisesList();
@@ -2332,7 +3163,121 @@
         btn.onclick = () => switchTab(btn.dataset.tab);
       });
 
-      // Appliquer proposition
+      // Widget Objectif du jour
+      document.getElementById('btn-quick-act-mobility').onclick = () => openActivityModal({ defaultType: 'mobility', defaultDuration: 10 });
+      document.getElementById('btn-quick-act-jumprope').onclick = () => openActivityModal({ defaultType: 'jumprope', defaultDuration: 10 });
+      document.getElementById('btn-quick-act-other').onclick = () => openActivityModal({ defaultType: 'other', defaultDuration: 10 });
+
+      // Guide : Validation rapide 10 min mobilité
+      document.getElementById('btn-quick-mobility-10').onclick = () => {
+        saveActivityEntry({
+          dateStr: getTodayDateInput(),
+          type: 'mobility',
+          label: 'Routine de mobilité',
+          duration: 10,
+          note: 'Routine des 8 mouvements (Guide)'
+        });
+        showToast("✓ 10 min de mobilité validées aujourd'hui !");
+      };
+
+      // Onglet 2027
+      document.getElementById('btn-2027-view-month').onclick = () => {
+        cal2027ViewMode = 'month';
+        renderGoal2027();
+      };
+      document.getElementById('btn-2027-view-year').onclick = () => {
+        cal2027ViewMode = 'year';
+        renderGoal2027();
+      };
+      document.getElementById('btn-cal2027-prev').onclick = () => {
+        cal2027MonthDate.setMonth(cal2027MonthDate.getMonth() - 1);
+        renderGoal2027();
+      };
+      document.getElementById('btn-cal2027-next').onclick = () => {
+        cal2027MonthDate.setMonth(cal2027MonthDate.getMonth() + 1);
+        renderGoal2027();
+      };
+      document.getElementById('btn-cal2027-today').onclick = () => {
+        cal2027MonthDate = new Date();
+        cal2027MonthDate.setDate(1);
+        renderGoal2027();
+      };
+      document.getElementById('btn-cal2027-jan2027').onclick = () => {
+        cal2027MonthDate = new Date(2027, 0, 1);
+        renderGoal2027();
+      };
+      document.getElementById('btn-2027-add-activity').onclick = () => openActivityModal({ defaultType: 'mobility', defaultDuration: 10 });
+
+      // Modale Détail Jour
+      document.getElementById('btn-close-day-detail').onclick = () => document.getElementById('day-detail-modal').classList.add('hidden');
+      document.getElementById('btn-day-add-activity').onclick = () => {
+        document.getElementById('day-detail-modal').classList.add('hidden');
+        openActivityModal({ defaultType: 'mobility', defaultDuration: 10, defaultDate: selectedDayKey });
+      };
+      document.getElementById('btn-day-add-emom').onclick = () => {
+        document.getElementById('day-detail-modal').classList.add('hidden');
+        openPastModal(null, selectedDayKey);
+      };
+
+      // Modale Activité libre
+      document.getElementById('btn-close-act-modal').onclick = () => document.getElementById('activity-modal').classList.add('hidden');
+      document.querySelectorAll('.act-type-btn').forEach(btn => {
+        btn.onclick = () => {
+          actModalState.type = btn.dataset.acttype;
+          renderActivityModal();
+        };
+      });
+      document.querySelectorAll('.act-dur-btn').forEach(btn => {
+        btn.onclick = () => {
+          actModalState.duration = parseInt(btn.dataset.actdur, 10);
+          document.getElementById('act-duration-input').value = actModalState.duration;
+          renderActivityModal();
+        };
+      });
+      document.getElementById('btn-act-dur-minus').onclick = () => {
+        actModalState.duration = Math.max(1, (parseInt(document.getElementById('act-duration-input').value, 10) || 10) - 1);
+        document.getElementById('act-duration-input').value = actModalState.duration;
+        renderActivityModal();
+      };
+      document.getElementById('btn-act-dur-plus').onclick = () => {
+        actModalState.duration = Math.min(300, (parseInt(document.getElementById('act-duration-input').value, 10) || 10) + 1);
+        document.getElementById('act-duration-input').value = actModalState.duration;
+        renderActivityModal();
+      };
+      document.getElementById('act-duration-input').oninput = (e) => {
+        actModalState.duration = parseInt(e.target.value, 10) || 10;
+        renderActivityModal();
+      };
+      document.getElementById('btn-act-start-timer').onclick = startFreeTimer;
+      document.getElementById('btn-act-save').onclick = () => {
+        saveActivityEntry({
+          editingId: actModalState.editingId,
+          dateStr: document.getElementById('act-date-input').value || getTodayDateInput(),
+          type: actModalState.type,
+          label: document.getElementById('act-custom-title').value,
+          duration: document.getElementById('act-duration-input').value,
+          note: document.getElementById('act-note-input').value
+        });
+        document.getElementById('activity-modal').classList.add('hidden');
+        showToast(actModalState.editingId ? 'Activité modifiée !' : '✓ Activité enregistrée !');
+      };
+
+      // Minuteur libre
+      document.getElementById('btn-ftimer-pause').onclick = () => {
+        freeTimerState.paused = !freeTimerState.paused;
+        document.getElementById('btn-ftimer-pause').textContent = freeTimerState.paused ? 'Reprendre' : 'Pause';
+        if (!freeTimerState.paused) requestWakeLock();
+        updateFreeTimerUI();
+      };
+      document.getElementById('btn-ftimer-stop').onclick = () => {
+        freeTimerState.paused = true;
+        updateFreeTimerUI();
+        showConfirm('Terminer le chrono ?', "L'activité sera enregistrée avec le temps écoulé.", () => {
+          finishFreeTimer(false);
+        });
+      };
+
+      // Proposition & Express 10m
       document.getElementById('btn-apply-proposal').onclick = () => {
         if (!currentProposal) return;
         Object.assign(formState, {
@@ -2353,7 +3298,6 @@
         showToast('Proposition appliquée !');
       };
 
-      // Mode Express 10 min
       document.getElementById('btn-express-10').onclick = () => {
         if (currentProposal) {
           formState.category = currentProposal.category;
@@ -2366,7 +3310,7 @@
         showToast('Mode Express 10 min activé ⚡');
       };
 
-      // Catégories
+      // Catégories EMOM
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.onclick = () => {
           formState.category = btn.dataset.cat;
@@ -2380,7 +3324,7 @@
         };
       });
 
-      // Durée
+      // Durée EMOM
       document.querySelectorAll('.dur-preset-btn').forEach(btn => {
         btn.onclick = () => {
           formState.duration = parseInt(btn.dataset.durpreset, 10);
@@ -2400,7 +3344,7 @@
         renderWorkoutForm();
       };
 
-      // Aide Reps (Calculateur sous-maximal)
+      // Aide Reps
       document.getElementById('btn-toggle-rep-helper').onclick = () => {
         document.getElementById('rep-helper-box').classList.toggle('hidden');
       };
@@ -2549,7 +3493,7 @@
         showToast('Séance enregistrée !');
       };
 
-      // Calendrier
+      // Calendrier & Boutons Historique
       document.getElementById('btn-cal-prev').onclick = () => {
         calViewDate.setMonth(calViewDate.getMonth() - 1);
         renderCalendar();
@@ -2558,14 +3502,13 @@
         calViewDate.setMonth(calViewDate.getMonth() + 1);
         renderCalendar();
       };
-
-      // Filtres Historique
       document.querySelectorAll('.hist-filter-btn').forEach(btn => {
         btn.onclick = () => {
           historyFilter = btn.dataset.filter;
           renderHistory();
         };
       });
+      document.getElementById('btn-open-act-from-history').onclick = () => openActivityModal({ defaultType: 'mobility', defaultDuration: 10 });
 
       // Modale EMOM Passé
       document.getElementById('btn-open-past-from-home').onclick = () => openPastModal(null);
@@ -2689,18 +3632,17 @@
         const tag = document.getElementById('custom-ex-tag').value.trim() || 'Perso';
         const patId = document.getElementById('custom-ex-pattern').value;
         if (!name) {
-          showToast('Saisis un nom d\'exercice');
+          showToast("Saisis un nom d'exercice");
           return;
         }
-        const newEx = {
+        customExercises.push({
           id: 'cex_' + Date.now(),
           patternId: patId,
           name,
           level: '★',
           levelLabel: tag,
           isCustom: true
-        };
-        customExercises.push(newEx);
+        });
         saveJSON(STORAGE_KEY_CUSTOM_EX, customExercises);
         document.getElementById('custom-ex-modal').classList.add('hidden');
         renderAll();
@@ -2728,6 +3670,10 @@
             if (!Array.isArray(parsed.history)) throw new Error('Format invalide');
             showConfirm('Importer cette sauvegarde ?', `Cela remplacera ton historique actuel par ${parsed.history.length} séance(s).`, () => {
               historyData = parsed.history;
+              if (Array.isArray(parsed.activities)) {
+                activitiesData = parsed.activities;
+                saveActivities();
+              }
               if (Array.isArray(parsed.customExercises)) {
                 customExercises = parsed.customExercises;
                 saveJSON(STORAGE_KEY_CUSTOM_EX, customExercises);
@@ -2744,7 +3690,7 @@
         reader.readAsText(file);
       };
 
-      // Modale Confirmation
+      // Confirmation
       document.getElementById('confirm-cancel').onclick = closeConfirm;
       document.getElementById('confirm-ok').onclick = () => {
         const cb = confirmCallback;
@@ -2754,7 +3700,7 @@
     }
 
     /*************************************************************************
-     * 14. INITIALISATION
+     * 16. INITIALISATION
      *************************************************************************/
     window.addEventListener('DOMContentLoaded', () => {
       bindEvents();
