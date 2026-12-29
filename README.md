@@ -1,2 +1,2 @@
-# method-1-10
-The 1-10 method by Kace Calisthenics in pwa app format.
+# Method 10-min
+A 10 minutes a day fitness method with EMOM in pwa app format.
