@@ -144,24 +144,37 @@
       </div>
 
       <!-- Carte Proposition Intelligente -->
-      <div id="proposal-card" class="rounded-2xl bg-gradient-to-br from-zinc-900 to-[#181822] border border-orange-500/35 p-4 shadow-xl relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
+      <div id="proposal-card" class="rounded-2xl bg-gradient-to-br from-zinc-900 to-[#181822] border border-orange-500/35 p-4 shadow-xl relative overflow-hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-400">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Proposition du jour
+            Coach & Suggestions du jour
           </span>
           <span id="proposal-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
             PUSH
           </span>
         </div>
 
-        <h2 id="proposal-title" class="text-lg font-extrabold text-white leading-snug">Push-Up (Niv. 2)</h2>
-        <p id="proposal-params" class="text-sm font-semibold text-zinc-200 mt-1">15 min • 5 reps / min</p>
-        <p id="proposal-reason" class="text-xs text-zinc-400 mt-2 leading-relaxed">
-          Première séance du cycle Push → Pull → Jambes.
-        </p>
+        <!-- 3 Pills de suggestions -->
+        <div class="grid grid-cols-3 gap-1.5" id="proposal-pills">
+          <button type="button" data-propidx="0" class="prop-pill-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 truncate">Priorité Cycle</button>
+          <button type="button" data-propidx="1" class="prop-pill-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 truncate">Rattrapage</button>
+          <button type="button" data-propidx="2" class="prop-pill-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 truncate">Express / Relance</button>
+        </div>
 
-        <div class="grid grid-cols-5 gap-2 mt-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="proposal-title" class="text-lg font-extrabold text-white leading-snug">Push-Up (Niv. 2)</h2>
+            <span id="proposal-overload-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Départ propre</span>
+          </div>
+          <p id="proposal-params" class="text-sm font-semibold text-zinc-200 mt-1">15 min • 5 reps / min</p>
+          <p id="proposal-delta" class="text-[11px] font-bold text-amber-300 mt-0.5 hidden"></p>
+          <p id="proposal-reason" class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+            Première séance du cycle Push → Pull → Jambes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 pt-0.5">
           <button id="btn-apply-proposal" type="button" class="col-span-3 py-3 px-3 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 active:scale-[0.98] text-orange-300 font-bold text-xs border border-orange-500/40 transition flex items-center justify-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             Appliquer
@@ -209,6 +222,28 @@
             <span id="pr-count-badge" class="text-[10px] font-semibold text-zinc-500">0 séance</span>
           </div>
           <div id="pr-content" class="grid grid-cols-3 gap-2 text-center"></div>
+        </div>
+
+        <!-- Bandeau Surcharge Progressive Conseillée -->
+        <div id="overload-banner" class="rounded-xl bg-gradient-to-r from-emerald-950/50 to-zinc-900 border border-emerald-500/30 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
+              <span>📈</span> Surcharge progressive conseillée
+            </span>
+            <span id="overload-tag" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              +1 min
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p id="overload-target" class="text-xs font-extrabold text-white truncate">15 min • 5 reps/min</p>
+              <p id="overload-delta-text" class="text-[11px] font-semibold text-amber-300 hidden"></p>
+              <p id="overload-reason" class="text-[11px] text-zinc-400 leading-snug mt-0.5">Base recommandée pour démarrer.</p>
+            </div>
+            <button type="button" id="btn-apply-overload" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 active:scale-95 text-emerald-300 font-extrabold text-xs border border-emerald-500/40">
+              Appliquer
+            </button>
+          </div>
         </div>
       </div>
 
@@ -529,7 +564,7 @@
 
       <!-- Routine d'échauffement / mobilité -->
       <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -537,14 +572,42 @@
             </h2>
             <p class="text-xs text-zinc-400 mt-0.5">Les 8 mouvements de l'ebook</p>
           </div>
-          <button type="button" id="btn-reset-warmup" class="text-xs font-semibold text-zinc-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-zinc-800/80 border border-zinc-700">
-            Réinitialiser
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-warmup-video" class="text-xs font-bold text-orange-300 hover:text-orange-200 px-2.5 py-1.5 rounded-lg bg-orange-500/15 border border-orange-500/35 active:scale-95">
+              ▶ Vidéo Échauffement
+            </button>
+            <button type="button" id="btn-reset-warmup" class="text-xs font-semibold text-zinc-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-zinc-800/80 border border-zinc-700">
+              Reset
+            </button>
+          </div>
         </div>
         <div id="warmup-list" class="space-y-2 pt-1"></div>
         <button type="button" id="btn-quick-mobility-10" class="w-full mt-2 py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs border border-emerald-500/35 transition flex items-center justify-center gap-2">
           ✓ Valider 10 min de mobilité aujourd'hui
         </button>
+      </div>
+
+      <!-- Bibliothèque d'exercices & Démos -->
+      <div class="rounded-2xl bg-[#16161C] border border-zinc-800 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span>🎬</span> Bibliothèque d'exercices & Démos
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Fiches techniques + liens vidéo modifiables (PDF)</p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=fCMRuEnYhk0" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-orange-400 hover:text-orange-300 px-2.5 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/30 shrink-0">
+            ▶ 8 Exercices
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-libcat="push" class="lib-cat-btn py-2 rounded-xl text-xs font-extrabold border transition active:scale-95">PUSH</button>
+          <button type="button" data-libcat="pull" class="lib-cat-btn py-2 rounded-xl text-xs font-extrabold border transition active:scale-95">PULL</button>
+          <button type="button" data-libcat="legs" class="lib-cat-btn py-2 rounded-xl text-xs font-extrabold border transition active:scale-95">JAMBES</button>
+        </div>
+
+        <div id="guide-library-list" class="space-y-3 pt-1"></div>
       </div>
 
       <!-- Principes clés -->
@@ -637,138 +700,6 @@
   </nav>
 
   <!-- =========================================================
-       OVERLAY PLEIN ÉCRAN : MINUTEUR LIBRE (MOBILITÉ / CORDE / AUTRE)
-  ========================================================== -->
-  <div id="free-timer-overlay" class="fixed inset-0 z-40 hidden bg-[#09090C] flex flex-col justify-between p-5 overflow-y-auto">
-    <div class="max-w-md w-full mx-auto flex items-start justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-1.5">
-          <span id="ftimer-type-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">MOBILITÉ</span>
-          <span id="ftimer-wakelock-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">☀ Écran actif</span>
-        </div>
-        <h2 id="ftimer-title" class="text-xl font-black text-white mt-1 leading-tight">Routine de mobilité</h2>
-      </div>
-      <span id="ftimer-target-label" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">10 min</span>
-    </div>
-
-    <div class="max-w-md w-full mx-auto flex flex-col items-center my-6">
-      <div class="relative w-64 h-64 flex items-center justify-center">
-        <svg class="w-full h-full" viewBox="0 0 220 220">
-          <circle cx="110" cy="110" r="98" stroke="#1E1E26" stroke-width="12" fill="none" />
-          <circle id="ftimer-ring" class="progress-ring__circle" cx="110" cy="110" r="98" stroke="#10B981" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="615.75" stroke-dashoffset="0" />
-        </svg>
-        <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <span id="ftimer-status" class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">EN COURS</span>
-          <span id="ftimer-clock" class="text-5xl font-black text-white tabular-nums mt-1">10:00</span>
-          <span class="text-xs font-semibold text-zinc-400 mt-1">temps restant</span>
-        </div>
-      </div>
-      <p class="text-xs text-zinc-500 mt-4 text-center">L'activité sera enregistrée automatiquement à la fin du décompte.</p>
-    </div>
-
-    <div class="max-w-md w-full mx-auto grid grid-cols-2 gap-3 pb-2">
-      <button type="button" id="btn-ftimer-pause" class="py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-extrabold text-sm border border-zinc-700">
-        Pause
-      </button>
-      <button type="button" id="btn-ftimer-stop" class="py-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 text-emerald-300 font-extrabold text-sm border border-emerald-500/30">
-        Terminer & Valider
-      </button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODALE : AJOUTER / MODIFIER UNE ACTIVITÉ LIBRE
-  ========================================================== -->
-  <div id="activity-modal" class="fixed inset-0 z-50 hidden bg-[#09090C]/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 my-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 id="act-modal-title" class="text-lg font-black text-white">Activité physique</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Compte pour l'objectif quotidien ≥ 10 min</p>
-        </div>
-        <button type="button" id="btn-close-act-modal" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
-      </div>
-
-      <div>
-        <label for="act-date-input" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Date</label>
-        <input type="date" id="act-date-input" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-500 [color-scheme:dark]" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Type d'activité</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-acttype="mobility" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🧘 Mobilité</button>
-          <button type="button" data-acttype="jumprope" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">⚡ Corde à sauter</button>
-          <button type="button" data-acttype="cardio" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🏃 Marche / Course</button>
-          <button type="button" data-acttype="other" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">💪 Autre</button>
-        </div>
-      </div>
-
-      <div id="act-custom-title-wrap" class="hidden">
-        <label for="act-custom-title" class="block text-xs font-semibold text-zinc-400 mb-1">Nom de l'activité</label>
-        <input type="text" id="act-custom-title" placeholder="Ex: Vélo, Natation, Yoga..." class="w-full py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Durée (minutes)</label>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="btn-act-dur-minus" class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 text-white font-bold">−</button>
-            <input type="number" id="act-duration-input" min="1" max="300" value="10" class="w-16 py-1.5 px-2 rounded-lg bg-zinc-900 border border-zinc-700 text-center text-sm font-black text-emerald-400 focus:outline-none focus:border-emerald-500" />
-            <button type="button" id="btn-act-dur-plus" class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 text-white font-bold">+</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" data-actdur="10" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">10 min</button>
-          <button type="button" data-actdur="15" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">15 min</button>
-          <button type="button" data-actdur="20" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">20 min</button>
-          <button type="button" data-actdur="30" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">30 min</button>
-        </div>
-      </div>
-
-      <div>
-        <label for="act-note-input" class="block text-xs font-semibold text-zinc-400 mb-1">Note (optionnel)</label>
-        <textarea id="act-note-input" rows="2" placeholder="Ex: Routine matinale complète..." class="w-full rounded-xl bg-zinc-900 border border-zinc-700 p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"></textarea>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" id="btn-act-start-timer" class="py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-emerald-300 font-extrabold text-xs border border-emerald-500/30 flex items-center justify-center gap-1.5">
-          <span>⏱</span> Lancer le chrono
-        </button>
-        <button type="button" id="btn-act-save" class="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-zinc-950 font-black text-xs shadow-lg shadow-emerald-500/20">
-          ✓ Enregistrer
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODALE : DÉTAIL D'UN JOUR DU CALENDRIER
-  ========================================================== -->
-  <div id="day-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 id="day-detail-date" class="text-base font-black text-white capitalize">Lundi 1 Janvier 2027</h3>
-          <span id="day-detail-status" class="inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 / 10 min</span>
-        </div>
-        <button type="button" id="btn-close-day-detail" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
-      </div>
-
-      <div id="day-detail-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
-
-      <div class="grid grid-cols-1 gap-2 pt-1">
-        <button type="button" id="btn-day-add-activity" class="py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs active:scale-[0.98]">
-          + Ajouter une activité ce jour
-        </button>
-        <button type="button" id="btn-day-add-emom" class="py-3 px-4 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-orange-300 font-extrabold text-xs active:scale-[0.98]">
-          + Ajouter un EMOM passé ce jour
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
        OVERLAY PLEIN ÉCRAN : TIMER EMOM
   ========================================================== -->
   <div id="emom-overlay" class="fixed inset-0 z-40 hidden bg-[#09090C] flex flex-col justify-between p-5 overflow-y-auto">
@@ -830,6 +761,45 @@
       </button>
       <button type="button" id="btn-timer-stop" class="py-4 rounded-2xl bg-red-500/15 hover:bg-red-500/25 active:scale-95 text-red-400 font-extrabold text-sm border border-red-500/30">
         Terminer
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY PLEIN ÉCRAN : MINUTEUR ACTIVITÉ LIBRE
+  ========================================================== -->
+  <div id="free-timer-overlay" class="fixed inset-0 z-40 hidden bg-[#09090C] flex flex-col justify-between p-5 overflow-y-auto">
+    <div class="max-w-md w-full mx-auto flex items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span id="ftimer-type-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">🧘 MOBILITÉ</span>
+          <span id="ftimer-wakelock-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">☀ Écran actif</span>
+        </div>
+        <h2 id="ftimer-title" class="text-xl font-black text-white mt-1 leading-tight">Routine de mobilité</h2>
+        <p class="text-xs font-semibold text-zinc-400 mt-0.5">Objectif : <span id="ftimer-target-label" class="text-emerald-400 font-bold">10 min</span></p>
+      </div>
+    </div>
+
+    <div class="max-w-md w-full mx-auto flex flex-col items-center my-4">
+      <div class="relative w-64 h-64 flex items-center justify-center">
+        <svg class="w-full h-full" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="98" stroke="#1E1E26" stroke-width="12" fill="none" />
+          <circle id="ftimer-ring" class="progress-ring__circle" cx="110" cy="110" r="98" stroke="#10B981" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="615.75" stroke-dashoffset="0" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="ftimer-status" class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">EN COURS</span>
+          <span id="ftimer-clock" class="text-5xl font-black text-white tabular-nums mt-1">10:00</span>
+          <span class="text-xs font-semibold text-zinc-400 mt-1">temps restant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-md w-full mx-auto grid grid-cols-2 gap-3 pb-2">
+      <button type="button" id="btn-ftimer-pause" class="py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-extrabold text-sm border border-zinc-700">
+        Pause
+      </button>
+      <button type="button" id="btn-ftimer-stop" class="py-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 active:scale-95 text-emerald-300 font-extrabold text-sm border border-emerald-500/40">
+        Terminer & Valider
       </button>
     </div>
   </div>
@@ -1023,6 +993,90 @@
   </div>
 
   <!-- =========================================================
+       MODALE : ACTIVITÉ LIBRE (MOBILITÉ, CORDE, AUTRE)
+  ========================================================== -->
+  <div id="activity-modal" class="fixed inset-0 z-50 hidden bg-[#09090C]/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 my-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="act-modal-title" class="text-lg font-black text-white">Activité physique</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Compte dans ton objectif quotidien ≥ 10 min</p>
+        </div>
+        <button type="button" id="btn-close-act-modal" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div>
+        <label for="act-date-input" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Date</label>
+        <input type="date" id="act-date-input" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-500 [color-scheme:dark]" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-acttype="mobility" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🧘 Mobilité</button>
+        <button type="button" data-acttype="jumprope" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">⚡ Corde à sauter</button>
+        <button type="button" data-acttype="cardio" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">🏃 Marche / Course</button>
+        <button type="button" data-acttype="other" class="act-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition active:scale-95">💪 Autre</button>
+      </div>
+
+      <div id="act-custom-title-wrap" class="hidden">
+        <label for="act-custom-title" class="block text-xs font-semibold text-zinc-400 mb-1">Nom de l'activité</label>
+        <input type="text" id="act-custom-title" placeholder="Ex: Vélo, Natation, Yoga..." class="w-full py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div class="space-y-2.5">
+        <label class="block text-xs font-semibold text-zinc-400">Durée (minutes)</label>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-actdur="10" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">10 min</button>
+          <button type="button" data-actdur="15" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">15 min</button>
+          <button type="button" data-actdur="20" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">20 min</button>
+          <button type="button" data-actdur="30" class="act-dur-btn py-2 rounded-xl text-xs font-bold border transition active:scale-95">30 min</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-act-dur-minus" class="w-10 h-10 rounded-xl bg-zinc-800 text-lg font-bold text-white border border-zinc-700">−</button>
+          <input type="number" id="act-duration-input" min="1" max="300" value="10" class="flex-1 py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-center text-base font-extrabold text-white focus:outline-none focus:border-emerald-500" />
+          <button type="button" id="btn-act-dur-plus" class="w-10 h-10 rounded-xl bg-zinc-800 text-lg font-bold text-white border border-zinc-700">+</button>
+        </div>
+      </div>
+
+      <textarea id="act-note-input" rows="2" placeholder="Notes (optionnel)..." class="w-full rounded-xl bg-zinc-900 border border-zinc-700 p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"></textarea>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btn-act-start-timer" class="py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-emerald-300 font-extrabold text-sm border border-emerald-500/35">
+          ⏱ Lancer chrono
+        </button>
+        <button type="button" id="btn-act-save" class="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-black text-sm">
+          ✓ Valider
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE : DÉTAIL D'UN JOUR (CALENDRIER)
+  ========================================================== -->
+  <div id="day-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="day-detail-date" class="text-base font-black text-white capitalize">Vendredi 1 janvier 2027</h3>
+          <span id="day-detail-status" class="inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 / 10 min</span>
+        </div>
+        <button type="button" id="btn-close-day-detail" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div id="day-detail-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="btn-day-add-emom" class="py-3 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 font-extrabold text-xs border border-orange-500/35">
+          + EMOM
+        </button>
+        <button type="button" id="btn-day-add-activity" class="py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-extrabold text-xs border border-emerald-500/35">
+          + Activité
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MODALE : AJOUTER UN EXERCICE PERSONNALISÉ
   ========================================================== -->
   <div id="custom-ex-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1050,6 +1104,77 @@
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button type="button" id="btn-cancel-custom-ex" class="py-3 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-sm">Annuler</button>
         <button type="button" id="btn-save-custom-ex" class="py-3 rounded-xl bg-orange-500 text-white font-black text-sm">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE : DÉMONSTRATION EXERCICE & LIEN TUTO (PDF)
+  ========================================================== -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden bg-[#09090C]/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-3xl bg-[#16161C] border border-zinc-800 p-5 space-y-4 my-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="demo-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30">PUSH • NIV. 2</span>
+          <h2 id="demo-title" class="text-lg font-black text-white mt-1 leading-tight">Push-Up</h2>
+        </div>
+        <button type="button" id="btn-close-demo-modal" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white shrink-0">✕</button>
+      </div>
+
+      <!-- Lecteur YouTube intégré optionnel -->
+      <div id="demo-embed-wrap" class="hidden rounded-2xl overflow-hidden border border-zinc-800 bg-black aspect-video">
+        <iframe id="demo-iframe" class="w-full h-full" src="" title="Démonstration vidéo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <!-- Boutons vidéo -->
+      <div class="flex flex-wrap gap-2">
+        <a id="demo-open-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-3 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.98] text-white font-black text-xs text-center flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/20">
+          <span>▶</span> <span id="demo-open-link-label">Ouvrir la vidéo YouTube</span>
+        </a>
+        <button type="button" id="btn-toggle-demo-embed" class="hidden py-3 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 font-bold text-xs border border-zinc-700">
+          Afficher le lecteur
+        </button>
+      </div>
+
+      <!-- Lien secondaire Warmup Pull-up si échauffement -->
+      <div id="demo-extra-warmup-link" class="hidden">
+        <a href="https://www.youtube.com/watch?v=tbbKMLTqtf8" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-sky-300 text-center">
+          ▶ Bonus : Vidéo Échauffement Pull-Up (Kace)
+        </a>
+      </div>
+
+      <!-- Fiche technique -->
+      <div id="demo-cues-box" class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3.5 space-y-2.5 text-xs">
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-wider text-orange-400">Mise en place</p>
+          <p id="demo-cue-setup" class="text-zinc-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-wider text-sky-400">Exécution</p>
+          <p id="demo-cue-exec" class="text-zinc-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-wider text-emerald-400">Respiration & Contrôle</p>
+          <p id="demo-cue-control" class="text-zinc-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-wider text-red-400">Erreur à éviter</p>
+          <p id="demo-cue-mistake" class="text-zinc-300 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Édition du lien tuto exact du PDF -->
+      <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 space-y-2">
+        <label for="demo-url-input" class="block text-[11px] font-bold text-zinc-300">Lien tuto exact (issu de ton PDF)</label>
+        <input type="url" id="demo-url-input" placeholder="https://www.youtube.com/watch?v=..." class="w-full py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-700 text-xs font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-reset-demo-url" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs border border-zinc-700">
+            Réinitialiser
+          </button>
+          <button type="button" id="btn-save-demo-url" class="py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-extrabold text-xs border border-emerald-500/40">
+            Enregistrer le lien
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1232,7 +1357,157 @@
     const STORAGE_KEY_WARMUP = 'method110_warmup_v1';
     const STORAGE_KEY_CUSTOM_EX = 'method110_custom_ex_v1';
     const STORAGE_KEY_ACTIVITIES = 'method110_activities_v1';
+    const STORAGE_KEY_TUTORIALS = 'method110_tutorials_v1';
     const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
+
+    const DEFAULT_TUTORIAL_URLS = {
+      warmup_full: 'https://www.youtube.com/watch?v=7ALjeymRsjs',
+      mod_pushup: 'https://www.youtube.com/watch?v=jSVLFY5af64',
+      pushup: 'https://www.youtube.com/watch?v=jSVLFY5af64',
+      banded_pike: 'https://www.youtube.com/watch?v=FYZlI3IeSrs',
+      pike_pushup: 'https://www.youtube.com/watch?v=FYZlI3IeSrs'
+    };
+
+    const EXERCISE_FORM_CUES = {
+      warmup_full: {
+        setup: 'Espace libre au sol, mouvements doux et progressifs sur les 8 exercices de la routine.',
+        exec: 'Enchaîne chaque articulation (cou, épaules, colonne, hanches, chevilles, poignets) sans à-coups.',
+        control: 'Respire calmement par le nez, 30 à 60 secondes par mouvement selon tes raideurs du jour.',
+        mistake: 'Forcer une amplitude douloureuse à froid ou bâcler l’échauffement des poignets avant le Push.'
+      },
+      mod_pushup: {
+        setup: 'Mains surélevées sur un support stable (banc, barre, mur) ou genoux au sol, corps gainé de la tête aux talons.',
+        exec: 'Descends la poitrine vers le support en gardant les coudes à ~45° du buste, puis repousse complètement.',
+        control: 'Inspire en descendant (2s), expire en poussant de façon fluide et régulière.',
+        mistake: 'Laisser tomber les hanches ou ouvrir les coudes à 90° vers les oreilles.'
+      },
+      pushup: {
+        setup: 'Mains sous les épaules, doigts ancrés au sol, fessiers et abdominaux contractés en planche stricte.',
+        exec: 'Descends jusqu’à effleurer le sol avec la poitrine, coudes à ~45°, puis verrouille en haut en protraction légère.',
+        control: 'Tempo contrôlé, garde la tension constante sur tout le tronc.',
+        mistake: 'Creuser le bas du dos ou réduire l’amplitude en fin de minute.'
+      },
+      db_chest_press: {
+        setup: 'Allongé sur un banc ou au sol, pieds stables, omoplates serrées et abaissées.',
+        exec: 'Descends les haltères avec les coudes à ~45° jusqu’à hauteur de poitrine, puis pousse vers le haut.',
+        control: 'Descente maîtrisée sur 2 secondes, poussée explosive et contrôlée.',
+        mistake: 'Décoller excessivement les épaules du banc ou faire rebondir les coudes.'
+      },
+      mod_dip: {
+        setup: 'Mains sur un banc ou barres basses, pieds au sol devant toi pour délester une partie du poids.',
+        exec: 'Fléchis les coudes vers l’arrière jusqu’à ~90° en gardant le dos proche du support, puis repousse.',
+        control: 'Garde les épaules basses loin des oreilles pendant toute la répétition.',
+        mistake: 'Enrouler les épaules vers l’avant en bas du mouvement.'
+      },
+      banded_dip: {
+        setup: 'Élastique tendu entre les deux barres parallèles, genoux ou pieds dessus, bras tendus et épaules abaissées.',
+        exec: 'Descends avec contrôle jusqu’à ce que les épaules atteignent le niveau des coudes, puis repousse.',
+        control: 'Utilise l’élastique pour garder une technique parfaite, sans rebond en bas.',
+        mistake: 'Se laisser chuter dans l’élastique ou casser les poignets.'
+      },
+      parallel_dip: {
+        setup: 'Appui solide sur barres parallèles, bras verrouillés, buste légèrement incliné vers l’avant, abdos gainés.',
+        exec: 'Descends jusqu’à 90° aux coudes (ou légèrement sous la parallèle si mobilité OK), puis remonte fort.',
+        control: 'Inspire à la descente, expire à la montée en gardant les épaules stables.',
+        mistake: 'Hausser les épaules en haut ou balancer les jambes pour tricher.'
+      },
+      banded_pike: {
+        setup: 'Position en V inversé (hanches hautes), élastique d’assistance si besoin, mains largeur d’épaules.',
+        exec: 'Amène le sommet du crâne devant la ligne des mains en formant un triangle, puis repousse vers le haut.',
+        control: 'Garde les coudes rentrés vers l’arrière/intérieur, pas écartés sur les côtés.',
+        mistake: 'Descendre la tête directement entre les mains au lieu de l’avancer devant.'
+      },
+      pike_pushup: {
+        setup: 'Position chien tête en bas, hanches le plus haut possible, poids transféré sur les épaules.',
+        exec: 'Plie les coudes vers l’arrière pour poser presque le front devant les mains, puis repousse en ligne.',
+        control: 'Pause brève en bas pour éviter le rebond, verrouille complètement en haut.',
+        mistake: 'Cambrer le dos ou laisser les coudes partir à 90° vers l’extérieur.'
+      },
+      ohp: {
+        setup: 'Debout, pieds largeur d’épaules, fessiers et abdos contractés, barre/haltères devant les épaules.',
+        exec: 'Pousse verticalement au-dessus de la tête en passant la tête légèrement sous la charge en haut.',
+        control: 'Expire en poussant, redescends avec contrôle jusqu’aux clavicules.',
+        mistake: 'Cambrer excessivement le bas du dos pour compenser un manque de mobilité.'
+      },
+      feet_pullup: {
+        setup: 'Barre basse ou box sous la barre : garde les pieds au sol pour n’utiliser que l’aide nécessaire.',
+        exec: 'Tire la poitrine vers la barre en abaissant les omoplates, coudes vers les hanches.',
+        control: 'Fais travailler le dos en priorité et limite la poussée des jambes.',
+        mistake: 'Pousser trop fort avec les jambes ou arrondir les épaules en haut.'
+      },
+      banded_pullup: {
+        setup: 'Élastique fixé à la barre, pied ou genou dedans, prise pronation légèrement plus large que les épaules.',
+        exec: 'Initie par la dépression scapulaire puis tire jusqu’au menton au-dessus de la barre.',
+        control: 'Redescends jusqu’à bras tendus (dead hang actif) sans rebondir dans l’élastique.',
+        mistake: 'Raccourcir la descente ou tendre le cou pour passer le menton.'
+      },
+      pullup: {
+        setup: 'Suspension active bras tendus, corps gainé (hollow body), prise solide sur la barre.',
+        exec: 'Tire les coudes vers le bas et l’arrière jusqu’à amener le menton (ou la poitrine) au-dessus de la barre.',
+        control: 'Descente contrôlée sur 2 secondes jusqu’à extension complète.',
+        mistake: 'Kipping / balancement des jambes ou demi-répétitions.'
+      },
+      ring_row: {
+        setup: 'Anneaux à hauteur de taille/poitrine, corps incliné et gainé en planche droite.',
+        exec: 'Tire les anneaux vers les côtes en serrant les omoplates, puis redescends doucement.',
+        control: 'Plus tes pieds sont avancés, plus l’exercice est difficile : ajuste l’angle à ton niveau.',
+        mistake: 'Laisser tomber le bassin ou tirer avec les biceps en haussant les épaules.'
+      },
+      aus_row: {
+        setup: 'Barre fixe basse (hauteur de hanches), corps droit sur les talons, prise légèrement plus large que les épaules.',
+        exec: 'Tire la poitrine jusqu’à toucher la barre en gardant les coudes proches du corps.',
+        control: 'Marque 1 seconde de contraction en haut avant de redescendre bras tendus.',
+        mistake: 'Casser l’alignement des hanches ou projeter le menton vers la barre.'
+      },
+      db_bb_row: {
+        setup: 'Buste penché à ~45° (charrière de hanche), dos parfaitement plat, abdos engagés.',
+        exec: 'Tire la barre ou les haltères vers le bas des côtes / nombril en serrant les omoplates.',
+        control: 'Garde le buste immobile pendant toute la série, descente contrôlée.',
+        mistake: 'Arrondir le bas du dos ou donner des à-coups avec le buste.'
+      },
+      bw_squat: {
+        setup: 'Pieds largeur d’épaules, pointes légèrement ouvertes, poids réparti sur tout le pied.',
+        exec: 'Descends les hanches sous le niveau des genoux en gardant le buste fier et les genoux dans l’axe des orteils.',
+        control: 'Inspire à la descente, expire en poussant fort dans le sol pour remonter.',
+        mistake: 'Décoller les talons ou laisser les genoux rentrer vers l’intérieur.'
+      },
+      weighted_squat: {
+        setup: 'Charge en Goblet (kettlebell/haltère contre la poitrine) ou barre sur le dos, tronc solidement gainé.',
+        exec: 'Descends avec contrôle jusqu’à la parallèle ou plus bas, puis remonte en gardant le dos neutre.',
+        control: 'Respiration diaphragmatique (bracing) avant chaque descente.',
+        mistake: 'Pencher excessivement le buste en avant ou perdre le gainage en bas.'
+      },
+      glute_bridge: {
+        setup: 'Allongé sur le dos, genoux fléchis, talons proches des fessiers, bras le long du corps.',
+        exec: 'Pousse dans les talons pour lever le bassin jusqu’à aligner épaules-hanches-genoux, serre fort les fessiers.',
+        control: 'Tiens 1 seconde en haut en rétroversion pelvienne, redescends lentement.',
+        mistake: 'Cambrer le bas du dos au lieu de contracter les fessiers.'
+      },
+      rdl: {
+        setup: 'Debout, pieds largeur de hanches, genoux légèrement déverrouillés, charge collée aux cuisses.',
+        exec: 'Pousse les hanches vers l’arrière en gardant le dos plat jusqu’à sentir un fort étirement des ischios, puis remonte.',
+        control: 'Garde la barre/haltères proches des jambes tout le long du mouvement.',
+        mistake: 'Arrondir le dos ou transformer le mouvement en squat.'
+      },
+      split_squat: {
+        setup: 'Un pied devant, l’autre loin derrière sur la pointe, buste droit, poids centré.',
+        exec: 'Descends le genou arrière vers le sol en gardant le genou avant aligné, puis remonte en poussant sur la jambe avant.',
+        control: 'Contrôle l’équilibre sur toute l’amplitude, effleure le sol sans rebondir.',
+        mistake: 'Avoir les pieds sur une même ligne (perte d’équilibre) ou décoller le talon avant.'
+      },
+      step_lunge: {
+        setup: 'Debout, buste gainé, espace dégagé devant et derrière toi.',
+        exec: 'Enchaîne fente avant puis fente arrière (ou pas chassé fluide) en gardant le tronc stable.',
+        control: 'Reste fluide et équilibré sur chaque transition, genoux dans l’axe.',
+        mistake: 'Laisser le genou arrière taper violemment le sol.'
+      },
+      weighted_lunge: {
+        setup: 'Haltères ou kettlebells le long du corps (ou en Goblet), épaules basses et tronc solide.',
+        exec: 'Exécute tes Split Squats ou Step Through Lunges avec la même amplitude propre qu’au poids du corps.',
+        control: 'Pousse dans tout le pied avant, garde les hanches stables face devant.',
+        mistake: 'Se pencher sur le côté sous la charge ou raccourcir la foulée.'
+      }
+    };
 
     /*************************************************************************
      * 3. ÉTAT GLOBAL
@@ -1241,11 +1516,18 @@
     let warmupChecked = loadJSON(STORAGE_KEY_WARMUP, []);
     let customExercises = loadJSON(STORAGE_KEY_CUSTOM_EX, []);
     let activitiesData = loadJSON(STORAGE_KEY_ACTIVITIES, []);
+    let customTutorials = loadJSON(STORAGE_KEY_TUTORIALS, {});
     sortHistoryChronologically();
     sortActivitiesChronologically();
 
     let activeTab = 'workout';
     let historyFilter = 'all';
+    let guideLibCategory = 'push';
+    let selectedProposalIdx = 0;
+    let proposalOptions = [];
+    let currentManualOverload = null;
+    let currentDemoId = null;
+    let demoEmbedVisible = false;
     let soundEnabled = true;
     let audioCtx = null;
     let wakeLock = null;
@@ -1370,6 +1652,23 @@
     function saveActivities() {
       sortActivitiesChronologically();
       saveJSON(STORAGE_KEY_ACTIVITIES, activitiesData);
+    }
+
+    function saveTutorials() {
+      saveJSON(STORAGE_KEY_TUTORIALS, customTutorials);
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function getTutorialUrl(exerciseId, exerciseName) {
+      if (customTutorials[exerciseId]) return customTutorials[exerciseId];
+      if (DEFAULT_TUTORIAL_URLS[exerciseId]) return DEFAULT_TUTORIAL_URLS[exerciseId];
+      const q = encodeURIComponent(`Kace Calisthenics ${exerciseName || ''} tutorial`);
+      return `https://www.youtube.com/results?search_query=${q}`;
     }
 
     function getTodayDateInput() {
@@ -1549,7 +1848,7 @@
     });
 
     /*************************************************************************
-     * 6. STREAK (>= 10 MIN/JOUR), WIDGET DU JOUR & PROPOSITION INTELLIGENTE
+     * 6. STREAK (>= 10 MIN/JOUR), WIDGET DU JOUR & MOTEUR DE SURCHARGE PROGRESSIVE
      *************************************************************************/
     function computeStreak() {
       const dailyMap = getDailyStatsMap();
@@ -1623,139 +1922,265 @@
       bar.style.width = `${pct}%`;
     }
 
-    function computeProposal() {
+    const BAND_PROGRESSION = ['Extra Fort', 'Fort', 'Moyen', 'Léger'];
+
+    function computeOverloadForExercise(category, patternId, exerciseId) {
       sortHistoryChronologically();
-      const cycle = ['push', 'pull', 'legs'];
-      let nextCat = 'push';
-      if (historyData.length > 0) {
-        const lastCat = historyData[0].category;
-        const idx = cycle.indexOf(lastCat);
-        nextCat = cycle[(idx + 1) % cycle.length];
-      }
+      const catObj = BASE_EXERCISE_DB[category] || BASE_EXERCISE_DB.push;
+      const pattern = catObj.patterns.find(p => p.id === patternId) || catObj.patterns[0];
+      const patternExercises = getExercisesForPattern(category, pattern.id);
+      const curIdx = Math.max(0, patternExercises.findIndex(e => e.id === exerciseId));
+      const curEx = patternExercises[curIdx] || patternExercises[0];
 
-      const catObj = BASE_EXERCISE_DB[nextCat];
-      let chosenPattern = catObj.patterns[0];
-      let oldestTs = Infinity;
-      catObj.patterns.forEach(p => {
-        const lastForPat = historyData.find(s => s.category === nextCat && s.patternId === p.id);
-        const ts = lastForPat ? new Date(lastForPat.date).getTime() : 0;
-        if (ts < oldestTs) {
-          oldestTs = ts;
-          chosenPattern = p;
-        }
-      });
+      // Historique spécifique à cet exercice (jusqu'aux 3 dernières séances)
+      const exSessions = historyData.filter(s => s.exerciseId === curEx.id).slice(0, 3);
+      // Sinon historique sur le pattern
+      const patSessions = historyData.filter(s => s.patternId === pattern.id).slice(0, 3);
+      const refSessions = exSessions.length > 0 ? exSessions : patSessions;
 
-      const lastSession = historyData.find(s => s.category === nextCat && s.patternId === chosenPattern.id);
-      const patternExercises = getExercisesForPattern(nextCat, chosenPattern.id);
-
-      if (!lastSession) {
-        const defEx = patternExercises.find(e => e.level === 2) || patternExercises[0];
+      if (refSessions.length === 0) {
+        const defLoadMode = curEx.defaultWeighted ? 'weighted' : (curEx.defaultAssisted ? 'assisted' : 'bodyweight');
         return {
-          category: nextCat,
-          patternId: chosenPattern.id,
-          exerciseId: defEx.id,
-          exerciseName: defEx.name,
-          level: defEx.level || '★',
+          category,
+          patternId: pattern.id,
+          exerciseId: curEx.id,
+          exerciseName: curEx.name,
+          level: curEx.level || '★',
           duration: 15,
           reps: 5,
           unilateralMode: 'classic',
-          loadMode: defEx.defaultWeighted ? 'weighted' : (defEx.defaultAssisted ? 'assisted' : 'bodyweight'),
-          weightKg: defEx.defaultWeighted ? 10 : 0,
-          weightType: defEx.defaultWeightType || 'Haltères',
+          loadMode: defLoadMode,
+          weightKg: curEx.defaultWeighted ? 10 : 0,
+          weightType: curEx.defaultWeightType || 'Haltères',
           assistType: 'band',
           assistBand: 'Moyen',
           assistKg: 15,
-          reason: historyData.length === 0
-            ? 'Première séance du cycle Push → Pull → Jambes. Démarre proprement en sous-maximal.'
-            : `Cycle ${catObj.label} : le pattern ${chosenPattern.name} est le prochain à équilibrer.`
+          badge: 'Départ propre',
+          deltaText: '',
+          reason: `Aucune séance sur ${curEx.name} : démarre en sous-maximal (15 min × 5 reps) pour poser une base propre.`
         };
       }
 
-      let nextExId = lastSession.exerciseId;
-      let nextDur = lastSession.duration;
-      let nextReps = lastSession.reps;
-      let nextLoadMode = lastSession.loadMode || (lastSession.isWeighted && lastSession.weightKg > 0 ? 'weighted' : 'bodyweight');
-      let nextWeightKg = lastSession.weightKg || 0;
-      let nextWeightType = lastSession.weightType || 'Haltères';
-      let nextAssistType = lastSession.assistType || 'band';
-      let nextAssistBand = lastSession.assistBand || 'Moyen';
-      let nextAssistKg = lastSession.assistKg || 15;
+      const last = refSessions[0];
+      const daysSinceLast = Math.floor((Date.now() - new Date(last.date).getTime()) / 86400000);
+      const lastVol = last.totalReps || computeEffectiveVolume(last.duration, last.reps, last.unilateralMode || 'classic');
+
+      let nextExId = curEx.id;
+      let nextDur = last.duration || 15;
+      let nextReps = last.reps || 5;
+      let nextUni = last.unilateralMode || 'classic';
+      let nextLoadMode = last.loadMode || (last.isWeighted && last.weightKg > 0 ? 'weighted' : 'bodyweight');
+      let nextWeightKg = last.weightKg || 0;
+      let nextWeightType = last.weightType || curEx.defaultWeightType || 'Haltères';
+      let nextAssistType = last.assistType || 'band';
+      let nextAssistBand = last.assistBand || 'Moyen';
+      let nextAssistKg = last.assistKg || 15;
+      let badge = 'Maintien';
       let reason = '';
 
-      const curIdx = patternExercises.findIndex(e => e.id === lastSession.exerciseId);
-      const curEx = patternExercises[curIdx] || patternExercises[0];
+      const twoConsecutiveHard = refSessions.length >= 2 && refSessions[0].feeling === 'hard' && refSessions[1].feeling === 'hard';
+      const twoConsecutiveEasyHigh = refSessions.length >= 2 && refSessions[0].feeling === 'easy' && refSessions[1].feeling === 'easy' && last.reps >= 8;
 
-      if (lastSession.feeling === 'easy') {
-        if (lastSession.reps < 10 && lastSession.duration < 20) {
-          nextDur = Math.min(20, lastSession.duration + 3);
-          reason = `Dernière séance facile : on augmente d'abord la durée (+3 min → ${nextDur} min) avant les reps.`;
-        } else if (lastSession.reps < 10) {
-          nextReps = Math.min(10, lastSession.reps + 1);
-          reason = `Durée confortable (${lastSession.duration} min) : on ajoute +1 rep/min (${nextReps} reps).`;
+      if (daysSinceLast > 14) {
+        // Reprise après coupure > 14 jours
+        nextDur = Math.max(10, Math.round(last.duration * 0.9));
+        badge = 'Reprise propre';
+        reason = `Dernière séance il y a ${daysSinceLast} jours : légère baisse de volume (~-10% → ${nextDur} min) pour repartir proprement.`;
+      } else if (twoConsecutiveHard) {
+        // Fatigue accumulée (2 séances 'hard' de suite)
+        if (last.reps > 2) {
+          nextReps = last.reps - 1;
+          badge = 'Décharge / Technique';
+          reason = `2 séances « Dur / Limite » consécutives : on baisse d'1 rep (${nextReps} reps/min) pour restaurer la qualité sous-maximale.`;
         } else {
-          if (curIdx >= 0 && curIdx < patternExercises.length - 1) {
+          nextDur = Math.max(10, last.duration - 3);
+          badge = 'Décharge / Technique';
+          reason = `2 séances « Dur / Limite » consécutives : on réduit la durée de 3 min (${nextDur} min) pour récupérer.`;
+        }
+      } else if (last.feeling === 'hard') {
+        if (last.reps > 1) {
+          nextReps = last.reps - 1;
+          badge = '-1 rep';
+          reason = `Dernière séance limite : on retire 1 rep (${nextReps} reps/min) afin de rester loin de l'échec.`;
+        } else {
+          nextDur = Math.max(10, last.duration - 2);
+          badge = '-2 min';
+          reason = `Dernière séance limite : on ajuste à ${nextDur} min pour consolider la forme.`;
+        }
+      } else if (last.feeling === 'controlled') {
+        if (last.duration >= 20 && last.reps < 10) {
+          nextReps = last.reps + 1;
+          badge = '+1 rep';
+          reason = `Séance solide sur ${last.duration} min : on progresse d'1 variable (+1 rep → ${nextReps} reps/min).`;
+        } else if (last.duration < 60) {
+          const addMin = last.duration <= 15 ? 2 : 1;
+          nextDur = Math.min(60, last.duration + addMin);
+          badge = `+${addMin} min`;
+          reason = `Séance solide/idéale : micro-progression sur la durée (+${addMin} min → ${nextDur} min).`;
+        } else {
+          badge = 'Consolidation';
+          reason = `60 min maîtrisées : consolide ce volume avant de monter en difficulté.`;
+        }
+      } else {
+        // last.feeling === 'easy'
+        const isMastered = last.reps >= 10 || twoConsecutiveEasyHigh;
+        if (!isMastered) {
+          if (last.duration < 20) {
+            nextDur = Math.min(20, last.duration + 3);
+            badge = `+${nextDur - last.duration} min`;
+            reason = `Dernière séance facile : on augmente la durée en premier (+${nextDur - last.duration} min → ${nextDur} min).`;
+          } else {
+            nextReps = Math.min(10, last.reps + 1);
+            badge = '+1 rep';
+            reason = `Durée confortable (${last.duration} min) et ressenti facile : +1 rep/min (${nextReps} reps).`;
+          }
+        } else {
+          // Maîtrise atteinte (10 reps easy ou 2x easy >= 8 reps)
+          if (nextLoadMode === 'assisted') {
+            if (nextAssistType === 'band') {
+              const bIdx = BAND_PROGRESSION.indexOf(nextAssistBand);
+              if (bIdx >= 0 && bIdx < BAND_PROGRESSION.length - 1) {
+                nextAssistBand = BAND_PROGRESSION[bIdx + 1];
+                nextReps = 4;
+                badge = `Élastique ${nextAssistBand}`;
+                reason = `Maîtrise avec élastique ${last.assistBand} : passe à l'élastique ${nextAssistBand} et repars à 4 reps/min.`;
+              } else {
+                nextLoadMode = 'bodyweight';
+                nextReps = 4;
+                badge = 'Poids du corps !';
+                reason = `Maîtrise avec élastique Léger : passe au poids du corps sans assistance à 4 reps/min !`;
+              }
+            } else {
+              const step = category === 'legs' ? 5 : 2.5;
+              const newKg = Math.max(0, (nextAssistKg || 15) - step);
+              if (newKg === 0) {
+                nextLoadMode = 'bodyweight';
+                badge = 'Poids du corps !';
+                reason = `Contrepoids maîtrisé : passe au poids du corps à 4 reps/min !`;
+              } else {
+                nextAssistKg = newKg;
+                badge = `-${step} kg aide`;
+                reason = `Maîtrise atteinte : réduis le délestage à -${newKg} kg et repars à 4 reps/min.`;
+              }
+              nextReps = 4;
+            }
+          } else if (nextLoadMode === 'bodyweight' && curIdx < patternExercises.length - 1) {
             const harderEx = patternExercises[curIdx + 1];
             nextExId = harderEx.id;
-            nextDur = Math.max(10, Math.min(20, lastSession.duration));
+            nextDur = Math.max(10, Math.min(15, last.duration));
             nextReps = 4;
             if (harderEx.defaultWeighted) {
               nextLoadMode = 'weighted';
               nextWeightKg = nextWeightKg > 0 ? nextWeightKg : 10;
               nextWeightType = harderEx.defaultWeightType || 'Haltères';
             }
-            reason = `10 reps maîtrisées sur ${curEx.name} ! Passage au niveau supérieur (${harderEx.name}) en redescendant à 4 reps.`;
-          } else if (nextLoadMode !== 'weighted') {
-            nextLoadMode = 'weighted';
-            nextWeightKg = 5;
-            nextReps = 4;
-            reason = `10 reps poids du corps maîtrisées ! Ajout de +5 kg en redescendant à 4 reps/min.`;
-          } else if (lastSession.duration < 30) {
-            nextDur = Math.min(60, lastSession.duration + 5);
-            reason = `10 reps lestées faciles : on allonge la durée (+5 min → ${nextDur} min).`;
+            badge = 'Niveau supérieur';
+            reason = `Maîtrise sur ${curEx.name} ! Passe à ${harderEx.name} en redescendant à 4 reps / ${nextDur} min.`;
           } else {
-            nextWeightKg = (lastSession.weightKg || 0) + 2;
+            const stepKg = category === 'legs' ? 5 : 2;
+            nextLoadMode = 'weighted';
+            nextWeightKg = (nextWeightKg || 0) + stepKg;
             nextReps = 4;
-            reason = `10 reps maîtrisées sur ${lastSession.duration} min : +2 kg (${nextWeightKg} kg) et retour à 4 reps/min.`;
+            badge = `+${stepKg} kg & reset 4 reps`;
+            reason = `Maîtrise complète ! Ajoute +${stepKg} kg (${nextWeightKg} kg) et repars proprement à 4 reps/min.`;
           }
-        }
-      } else if (lastSession.feeling === 'controlled') {
-        if (lastSession.duration < 60) {
-          nextDur = lastSession.duration + 1;
-          reason = `Séance précédente solide/idéale : micro-progression de +1 min (${nextDur} min).`;
-        } else {
-          reason = `Séance précédente solide à 60 min : consolide ce volume.`;
-        }
-      } else {
-        if (lastSession.reps > 1) {
-          nextReps = lastSession.reps - 1;
-          reason = `Dernière séance dure/limite : on réduit d'1 rep (${nextReps} reps) pour rester sous-maximal.`;
-        } else {
-          reason = `Dernière séance limite : on maintient le format pour consolider la technique.`;
         }
       }
 
-      const finalInfo = findExerciseInfo(nextCat, chosenPattern.id, nextExId);
+      const finalInfo = findExerciseInfo(category, pattern.id, nextExId);
+      const nextVol = computeEffectiveVolume(nextDur, nextReps, nextUni);
+      const diffVol = nextVol - lastVol;
+      const deltaText = lastVol > 0
+        ? `Volume prévu : ${nextVol} reps (${diffVol >= 0 ? '+' : ''}${diffVol} vs dernière séance à ${lastVol} reps)`
+        : '';
+
       return {
-        category: nextCat,
-        patternId: chosenPattern.id,
+        category,
+        patternId: pattern.id,
         exerciseId: finalInfo.exercise.id,
         exerciseName: finalInfo.exercise.name,
         level: finalInfo.exercise.level || '★',
         duration: nextDur,
         reps: nextReps,
-        unilateralMode: lastSession.unilateralMode || 'classic',
+        unilateralMode: nextUni,
         loadMode: nextLoadMode,
         weightKg: nextWeightKg,
         weightType: nextWeightType,
         assistType: nextAssistType,
         assistBand: nextAssistBand,
         assistKg: nextAssistKg,
+        badge,
+        deltaText,
         reason
       };
     }
 
+    function computeProposalsList() {
+      sortHistoryChronologically();
+      const allPatterns = getAllPatternsFlat();
+
+      // 1. Priorité Cycle (Push -> Pull -> Legs + pattern le moins récent de cette catégorie)
+      const cycle = ['push', 'pull', 'legs'];
+      let nextCat = 'push';
+      if (historyData.length > 0) {
+        const idx = cycle.indexOf(historyData[0].category);
+        nextCat = cycle[(idx + 1) % cycle.length];
+      }
+      const catObj = BASE_EXERCISE_DB[nextCat];
+      let cyclePattern = catObj.patterns[0];
+      let oldestCatTs = Infinity;
+      catObj.patterns.forEach(p => {
+        const lastForPat = historyData.find(s => s.patternId === p.id);
+        const ts = lastForPat ? new Date(lastForPat.date).getTime() : 0;
+        if (ts < oldestCatTs) {
+          oldestCatTs = ts;
+          cyclePattern = p;
+        }
+      });
+      const lastCycleEx = historyData.find(s => s.patternId === cyclePattern.id);
+      const cycleExList = getExercisesForPattern(nextCat, cyclePattern.id);
+      const cycleExId = lastCycleEx ? lastCycleEx.exerciseId : (cycleExList.find(e => e.level === 2) || cycleExList[0]).id;
+      const prop1 = computeOverloadForExercise(nextCat, cyclePattern.id, cycleExId);
+
+      // 2. Rattrapage (pattern parmi les 8 avec le plus grand écart ou le moins de séances)
+      let catchupPattern = allPatterns[0];
+      let bestScore = -1;
+      allPatterns.forEach(p => {
+        const sessions = historyData.filter(s => s.patternId === p.id);
+        const lastTs = sessions.length > 0 ? new Date(sessions[0].date).getTime() : 0;
+        const daysGap = lastTs === 0 ? 9999 : Math.floor((Date.now() - lastTs) / 86400000);
+        const score = daysGap * 10 - sessions.length * 5 + (p.id === cyclePattern.id ? -500 : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          catchupPattern = p;
+        }
+      });
+      const lastCatchEx = historyData.find(s => s.patternId === catchupPattern.id);
+      const catchExList = getExercisesForPattern(catchupPattern.category, catchupPattern.id);
+      const catchExId = lastCatchEx ? lastCatchEx.exerciseId : (catchExList.find(e => e.level === 2) || catchExList[0]).id;
+      const prop2 = computeOverloadForExercise(catchupPattern.category, catchupPattern.id, catchExId);
+      const catchCount = historyData.filter(s => s.patternId === catchupPattern.id).length;
+      prop2.reason = `Pattern ${catchupPattern.name} le moins entraîné (${catchCount} séance${catchCount > 1 ? 's' : ''}). ${prop2.reason}`;
+
+      // 3. Express / Relance (10 min sous-maximal pour jours chargés)
+      const prop3 = {
+        ...prop1,
+        duration: 10,
+        reps: Math.max(1, Math.min(prop1.reps, 5)),
+        badge: 'Express 10 min',
+        deltaText: `Volume express : ${computeEffectiveVolume(10, Math.max(1, Math.min(prop1.reps, 5)), prop1.unilateralMode)} reps (valide l'objectif 10 min)`,
+        reason: `Option 10 minutes sous-maximale idéale pour un jour chargé ou basse énergie : garde le rythme sans fatigue.`
+      };
+
+      return [prop1, prop2, prop3];
+    }
+
     function renderCycleAndProposal() {
-      currentProposal = computeProposal();
+      proposalOptions = computeProposalsList();
+      if (selectedProposalIdx < 0 || selectedProposalIdx >= proposalOptions.length) {
+        selectedProposalIdx = 0;
+      }
+      currentProposal = proposalOptions[selectedProposalIdx];
 
       const allPatterns = getAllPatternsFlat();
       const doneInCycle = new Set();
@@ -1797,15 +2222,53 @@
         strip.appendChild(btn);
       });
 
+      // Pills de suggestion
+      document.querySelectorAll('.prop-pill-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.propidx, 10) === selectedProposalIdx;
+        btn.className = `prop-pill-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 truncate ${
+          active ? 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-500/20' : 'bg-zinc-900/90 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+        }`;
+      });
+
       const catLabel = BASE_EXERCISE_DB[currentProposal.category].label;
       document.getElementById('proposal-badge').textContent = catLabel;
       document.getElementById('proposal-title').textContent = `${currentProposal.exerciseName} (Niv. ${currentProposal.level})`;
+      document.getElementById('proposal-overload-badge').textContent = currentProposal.badge || 'Suggestion';
 
       let params = `${currentProposal.duration} min • ${currentProposal.reps} reps / min`;
       const loadStr = formatLoadBadge(currentProposal);
       if (loadStr) params += ` • ${loadStr}`;
       document.getElementById('proposal-params').textContent = params;
+
+      const deltaEl = document.getElementById('proposal-delta');
+      if (currentProposal.deltaText) {
+        deltaEl.textContent = currentProposal.deltaText;
+        deltaEl.classList.remove('hidden');
+      } else {
+        deltaEl.classList.add('hidden');
+      }
+
       document.getElementById('proposal-reason').textContent = currentProposal.reason;
+    }
+
+    function renderOverloadBanner() {
+      currentManualOverload = computeOverloadForExercise(formState.category, formState.patternId, formState.exerciseId);
+      const ov = currentManualOverload;
+      document.getElementById('overload-tag').textContent = ov.badge;
+
+      let targetStr = `${ov.exerciseName} • ${ov.duration} min × ${ov.reps} reps`;
+      const loadStr = formatLoadBadge(ov);
+      if (loadStr) targetStr += ` • ${loadStr}`;
+      document.getElementById('overload-target').textContent = targetStr;
+
+      const deltaEl = document.getElementById('overload-delta-text');
+      if (ov.deltaText) {
+        deltaEl.textContent = ov.deltaText;
+        deltaEl.classList.remove('hidden');
+      } else {
+        deltaEl.classList.add('hidden');
+      }
+      document.getElementById('overload-reason').textContent = ov.reason;
     }
 
     /*************************************************************************
@@ -1924,29 +2387,38 @@
             ? `Perso — ${ex.levelLabel}`
             : `Niv. ${ex.level} — ${ex.levelLabel}`;
         }
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `w-full p-3 rounded-xl border text-left flex items-center justify-between transition active:scale-[0.99] ${
+        const row = document.createElement('div');
+        row.className = `w-full p-2.5 rounded-xl border flex items-center justify-between gap-2 transition cursor-pointer ${
           active
             ? 'bg-orange-500/15 border-orange-500 text-white'
             : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700'
         }`;
-        btn.innerHTML = `
-          <div class="flex items-center gap-3">
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${active ? 'bg-orange-500 text-white' : 'bg-zinc-800 text-zinc-400'}">${ex.isCustom ? '★' : ex.level}</span>
-            <span class="text-sm font-bold">${ex.name}</span>
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${active ? 'bg-orange-500 text-white' : 'bg-zinc-800 text-zinc-400'}">${ex.isCustom ? '★' : ex.level}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">${ex.name}</p>
+              <p class="text-[10px] font-semibold ${active ? 'text-orange-300' : 'text-zinc-500'}">${ex.levelLabel}</p>
+            </div>
           </div>
-          <span class="text-[11px] font-semibold ${active ? 'text-orange-300' : 'text-zinc-500'}">${ex.levelLabel}</span>
+          <button type="button" class="btn-ex-demo shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-[11px] font-extrabold text-orange-300 border border-zinc-700">
+            ▶ Démo
+          </button>
         `;
-        btn.onclick = () => {
+        row.onclick = () => {
           formState.exerciseId = ex.id;
           applyExerciseDefaultLoad(ex);
           renderWorkoutForm();
         };
-        exContainer.appendChild(btn);
+        row.querySelector('.btn-ex-demo').onclick = (e) => {
+          e.stopPropagation();
+          openDemoModal(ex.id, ex.name, `${BASE_EXERCISE_DB[formState.category].label} • ${ex.isCustom ? 'Perso' : 'Niv. ' + ex.level}`);
+        };
+        exContainer.appendChild(row);
       });
 
       renderPRCard();
+      renderOverloadBanner();
 
       const prof = computeSessionProfile(formState.duration, formState.reps);
       const profBadge = document.getElementById('session-profile-badge');
@@ -2971,8 +3443,109 @@
     }
 
     /*************************************************************************
-     * 14. GUIDE, ÉCHAUFFEMENT, EXERCICES PERSO & EXPORT/IMPORT
+     * 14. GUIDE, ÉCHAUFFEMENT, BIBLIOTHÈQUE DÉMOS, EXERCICES PERSO & EXPORT/IMPORT
      *************************************************************************/
+    function openDemoModal(exerciseId, title, badgeText) {
+      currentDemoId = exerciseId;
+      demoEmbedVisible = false;
+
+      document.getElementById('demo-badge').textContent = badgeText || 'DÉMONSTRATION';
+      document.getElementById('demo-title').textContent = title || 'Exercice';
+
+      const cues = EXERCISE_FORM_CUES[exerciseId] || {
+        setup: 'Place-toi de façon stable, tronc gainé et épaules engagées.',
+        exec: 'Effectue chaque répétition sur une amplitude complète et maîtrisée.',
+        control: 'Respire de façon fluide et garde 1 à 2 répétitions en réserve (sous-maximal).',
+        mistake: 'Accélérer la cadence au détriment de la posture en fin de séance.'
+      };
+      document.getElementById('demo-cue-setup').textContent = cues.setup;
+      document.getElementById('demo-cue-exec').textContent = cues.exec;
+      document.getElementById('demo-cue-control').textContent = cues.control;
+      document.getElementById('demo-cue-mistake').textContent = cues.mistake;
+
+      document.getElementById('demo-extra-warmup-link').classList.toggle('hidden', exerciseId !== 'warmup_full');
+      document.getElementById('demo-url-input').value = customTutorials[exerciseId] || DEFAULT_TUTORIAL_URLS[exerciseId] || '';
+
+      refreshDemoVideoUI(exerciseId, title);
+      document.getElementById('demo-modal').classList.remove('hidden');
+    }
+
+    function refreshDemoVideoUI(exerciseId, title) {
+      const url = getTutorialUrl(exerciseId, title);
+      const ytId = extractYouTubeId(url);
+      const openLink = document.getElementById('demo-open-link');
+      const openLabel = document.getElementById('demo-open-link-label');
+      const toggleBtn = document.getElementById('btn-toggle-demo-embed');
+      const embedWrap = document.getElementById('demo-embed-wrap');
+      const iframe = document.getElementById('demo-iframe');
+
+      openLink.href = url;
+      if (ytId) {
+        openLabel.textContent = 'Ouvrir la vidéo YouTube';
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = demoEmbedVisible ? 'Masquer le lecteur' : 'Afficher le lecteur vidéo';
+        if (demoEmbedVisible) {
+          iframe.src = `https://www.youtube.com/embed/${ytId}`;
+          embedWrap.classList.remove('hidden');
+        } else {
+          iframe.src = '';
+          embedWrap.classList.add('hidden');
+        }
+      } else {
+        openLabel.textContent = 'Rechercher le tuto sur YouTube';
+        toggleBtn.classList.add('hidden');
+        iframe.src = '';
+        embedWrap.classList.add('hidden');
+      }
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demo-iframe').src = '';
+      document.getElementById('demo-embed-wrap').classList.add('hidden');
+      document.getElementById('demo-modal').classList.add('hidden');
+      demoEmbedVisible = false;
+    }
+
+    function renderGuideLibrary() {
+      document.querySelectorAll('.lib-cat-btn').forEach(btn => {
+        const active = btn.dataset.libcat === guideLibCategory;
+        btn.className = `lib-cat-btn py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+          active ? 'bg-orange-500 text-white border-orange-400' : 'bg-zinc-900 text-zinc-400 border-zinc-800'
+        }`;
+      });
+
+      const catObj = BASE_EXERCISE_DB[guideLibCategory];
+      const container = document.getElementById('guide-library-list');
+      container.innerHTML = '';
+
+      catObj.patterns.forEach(pat => {
+        const exs = getExercisesForPattern(guideLibCategory, pat.id);
+        const block = document.createElement('div');
+        block.className = 'rounded-xl bg-zinc-900/70 border border-zinc-800 p-3 space-y-2';
+        block.innerHTML = `<p class="text-[11px] font-black uppercase tracking-wider text-zinc-400">${pat.name}</p>`;
+
+        exs.forEach(ex => {
+          const hasDirect = !!extractYouTubeId(getTutorialUrl(ex.id, ex.name));
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 py-1.5 border-t border-zinc-800/70 first:border-t-0';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${ex.isCustom ? '★ ' : ex.level + '. '}${ex.name}</p>
+              <p class="text-[10px] text-zinc-500">${ex.levelLabel}${hasDirect ? ' • Vidéo directe' : ''}</p>
+            </div>
+            <button type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 active:scale-95 text-[11px] font-extrabold text-orange-300 border border-orange-500/30">
+              ▶ Démo
+            </button>
+          `;
+          row.querySelector('button').onclick = () => {
+            openDemoModal(ex.id, ex.name, `${catObj.label} • ${pat.name}`);
+          };
+          block.appendChild(row);
+        });
+        container.appendChild(block);
+      });
+    }
+
     function renderWarmup() {
       const container = document.getElementById('warmup-list');
       container.innerHTML = '';
@@ -3066,7 +3639,8 @@
         exportedAt: new Date().toISOString(),
         history: historyData,
         activities: activitiesData,
-        customExercises
+        customExercises,
+        customTutorials
       };
       downloadFile(`1-10-method-backup-${getTodayDateInput()}.json`, JSON.stringify(payload, null, 2), 'application/json');
       showToast('Sauvegarde JSON téléchargée');
@@ -3155,6 +3729,7 @@
       renderGoal2027();
       renderHistory();
       renderWarmup();
+      renderGuideLibrary();
       renderCustomExercisesList();
     }
 
@@ -3278,6 +3853,13 @@
       };
 
       // Proposition & Express 10m
+      document.querySelectorAll('.prop-pill-btn').forEach(btn => {
+        btn.onclick = () => {
+          selectedProposalIdx = parseInt(btn.dataset.propidx, 10);
+          renderCycleAndProposal();
+        };
+      });
+
       document.getElementById('btn-apply-proposal').onclick = () => {
         if (!currentProposal) return;
         Object.assign(formState, {
@@ -3295,7 +3877,67 @@
           assistKg: currentProposal.assistKg || 15
         });
         renderWorkoutForm();
-        showToast('Proposition appliquée !');
+        showToast('Suggestion appliquée !');
+      };
+
+      document.getElementById('btn-apply-overload').onclick = () => {
+        if (!currentManualOverload) return;
+        Object.assign(formState, {
+          category: currentManualOverload.category,
+          patternId: currentManualOverload.patternId,
+          exerciseId: currentManualOverload.exerciseId,
+          duration: currentManualOverload.duration,
+          reps: currentManualOverload.reps,
+          unilateralMode: currentManualOverload.unilateralMode || 'classic',
+          loadMode: currentManualOverload.loadMode || 'bodyweight',
+          weightKg: currentManualOverload.weightKg || 10,
+          weightType: currentManualOverload.weightType || 'Haltères',
+          assistType: currentManualOverload.assistType || 'band',
+          assistBand: currentManualOverload.assistBand || 'Moyen',
+          assistKg: currentManualOverload.assistKg || 15
+        });
+        renderWorkoutForm();
+        showToast('Surcharge progressive appliquée !');
+      };
+
+      // Démos & Bibliothèque Guide
+      document.getElementById('btn-warmup-video').onclick = () => {
+        openDemoModal('warmup_full', 'Échauffement & Mobilité (8 mouvements)', 'GUIDE • ÉCHAUFFEMENT');
+      };
+      document.querySelectorAll('.lib-cat-btn').forEach(btn => {
+        btn.onclick = () => {
+          guideLibCategory = btn.dataset.libcat;
+          renderGuideLibrary();
+        };
+      });
+      document.getElementById('btn-close-demo-modal').onclick = closeDemoModal;
+      document.getElementById('btn-toggle-demo-embed').onclick = () => {
+        demoEmbedVisible = !demoEmbedVisible;
+        refreshDemoVideoUI(currentDemoId, document.getElementById('demo-title').textContent);
+      };
+      document.getElementById('btn-save-demo-url').onclick = () => {
+        if (!currentDemoId) return;
+        const val = document.getElementById('demo-url-input').value.trim();
+        if (!val) {
+          delete customTutorials[currentDemoId];
+        } else {
+          customTutorials[currentDemoId] = val;
+        }
+        saveTutorials();
+        demoEmbedVisible = false;
+        refreshDemoVideoUI(currentDemoId, document.getElementById('demo-title').textContent);
+        renderGuideLibrary();
+        showToast('Lien tuto enregistré !');
+      };
+      document.getElementById('btn-reset-demo-url').onclick = () => {
+        if (!currentDemoId) return;
+        delete customTutorials[currentDemoId];
+        saveTutorials();
+        document.getElementById('demo-url-input').value = DEFAULT_TUTORIAL_URLS[currentDemoId] || '';
+        demoEmbedVisible = false;
+        refreshDemoVideoUI(currentDemoId, document.getElementById('demo-title').textContent);
+        renderGuideLibrary();
+        showToast('Lien réinitialisé');
       };
 
       document.getElementById('btn-express-10').onclick = () => {
@@ -3677,6 +4319,10 @@
               if (Array.isArray(parsed.customExercises)) {
                 customExercises = parsed.customExercises;
                 saveJSON(STORAGE_KEY_CUSTOM_EX, customExercises);
+              }
+              if (parsed.customTutorials && typeof parsed.customTutorials === 'object') {
+                customTutorials = parsed.customTutorials;
+                saveTutorials();
               }
               saveHistory();
               renderAll();
